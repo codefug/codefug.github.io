@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { Graph } from "schema-dts";
+import { getOgImagePath } from "@/constants/path";
 import {
   AUTHOR_NAME,
   SITE_URL as BASE_URL,
@@ -198,9 +199,7 @@ export function createBlogItemListStructuredData(posts: FrontMatter[]): Graph {
         "@type": "ItemList",
         "@id": `${BASE_URL}#blogposts`,
         itemListElement: posts.slice(0, 10).map((post, index) => {
-          const imageUrl = post.header?.teaser
-            ? `${BASE_URL}${post.header.teaser}`
-            : `${BASE_URL}/images/me.jpg`;
+          const imageUrl = `${BASE_URL}${getOgImagePath(post.id)}`;
 
           return {
             "@type": "ListItem" as const,

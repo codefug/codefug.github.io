@@ -11,7 +11,7 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/og-images.mjs && next build",
     "start": "npx serve@latest out",
     "lint": "biome check --write .",
     "lint:check": "biome check .",
@@ -64,6 +64,7 @@
     "husky": "^9.1.7",
     "lint-staged": "^17.4.1",
     "postcss": "^8.5.26",
+    "sharp": "0.35.4",
     "tailwindcss": "^4.3.3",
     "typescript": "^7.0.2",
     "vitest": "^5.0.0"

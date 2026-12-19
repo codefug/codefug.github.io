@@ -4,7 +4,7 @@ export const TAG_LIST = {
   JAVASCRIPT: "javascript",
   TYPESCRIPT: "typescript",
   ASYNC_JS: "async-js",
-  AUTH_SSR: "auth-ssr",
+  EXTENSION_GUIDE: "extension-guide",
   KKOM_KKOM: "kkom-kkom",
   GHEUPPAY: "gheuppay",
   REACT: "react",
@@ -50,10 +50,10 @@ const SERIES_INFO: Partial<Record<Tag, SeriesInfo>> = {
     description:
       "이벤트 루프부터 async/await까지, 자바스크립트 비동기를 개념 하나씩 짧게 정리한 시리즈입니다.",
   },
-  [TAG_LIST.AUTH_SSR]: {
-    name: "인증 분기 SSR 기록",
+  [TAG_LIST.EXTENSION_GUIDE]: {
+    name: "판매자센터 가이드 확장 프로그램",
     description:
-      "핵심 페이지들이 크롤러에게 GNB와 푸터만 보여주고 있었습니다. 인증 분기와 뷰포트 분기를 서버에서 확정하고, 그 과정에서 깨진 CI와 hydration 불일치까지 정리한 기록입니다.",
+      "셀러가 쇼핑몰 판매자센터에서 추가계정을 직접 만들도록 옆에서 안내하는 Chrome 확장을 만들며 내린 판단들입니다. 심사 없이 고치는 화면과, 대신 해 주지 않는 경계를 다룹니다.",
   },
   [TAG_LIST.REINDEER_LETTER]: {
     name: "순록의 편지",
@@ -136,7 +136,7 @@ const CATEGORY_SECTIONS: CategorySection[] = [
         id: "series",
         label: "Series",
         description: "하나의 주제를 여러 편에 걸쳐 기록한 글",
-        tags: [TAG_LIST.ASYNC_JS, TAG_LIST.AUTH_SSR],
+        tags: [TAG_LIST.ASYNC_JS, TAG_LIST.EXTENSION_GUIDE],
       },
     ],
   },
@@ -170,7 +170,7 @@ const CATEGORY_SECTIONS: CategorySection[] = [
     id: "me",
     label: "Me",
     description: "기술 밖에서 생각하고 겪은 것들",
-    // 개발 밖의 글은 성격(생각·후기·여행)으로 나눌 만큼 많지 않아 한 칸에 둔다.
+    // 개발 밖의 글은 성격(생각·후기)으로 나눌 만큼 많지 않아 한 칸에 둔다.
     groups: [
       {
         id: "me",

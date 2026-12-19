@@ -69,15 +69,6 @@ function findPublishProblems(post: FrontMatter): string[] {
     );
   }
 
-  // teaser는 OG 이미지라 깨져도 공유하기 전까지 모른다.
-  const teaser = post.header?.teaser;
-  if (
-    teaser &&
-    !existsSync(join(publicDirectory, decodeURIComponent(teaser)))
-  ) {
-    problems.push(`header.teaser 파일이 public에 없다. (${teaser})`);
-  }
-
   return problems;
 }
 
@@ -122,11 +113,12 @@ function readFrontMatter(folderName: string): FrontMatter | null {
 
 /**
  * 최신 글이 앞에 온다. 목록, 검색, RSS, 사이트맵처럼 글을 보여주는 모든 경로는 이 목록을 쓴다.
- * 편 번호는 숨긴 글까지 센 뒤에 숨긴 글을 빼서, 중간 편을 숨겨도 뒤 글의 번호가 밀리지 않는다.
+ * 편 번호는 공개한 글로만 센다. 숨긴 글은 페이지가 없으니 번호 자리를 남기면 빈 번호가 보인다.
+ * 그래서 중간 편을 숨기면 뒤 글의 번호가 당겨진다. 본문의 "N편" 표기도 함께 확인한다.
  */
 export const getFrontMatterList = cache((): FrontMatter[] => {
   const all = compact(readdirSync(postsDirectory).map(readFrontMatter));
-  return withSeriesOrder(all.reverse()).filter((post) => !post.hidden);
+  return withSeriesOrder(all.reverse().filter((post) => !post.hidden));
 });
 
 /** 숨긴 글은 페이지가 없으므로 찾지 않는다. */

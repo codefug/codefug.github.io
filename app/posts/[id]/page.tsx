@@ -12,7 +12,7 @@ import {
   createBlogPostStructuredData,
   defaultOpenGraph,
 } from "@/components/seo/utils";
-import { PATH } from "@/constants/path";
+import { getOgImagePath, PATH } from "@/constants/path";
 import {
   getAdjacentPosts,
   getFrontMatterList,
@@ -48,8 +48,7 @@ export async function generateMetadata({
       url: `${PATH.POSTS}/${id}`,
       type: "article",
       publishedTime: frontMatter.date,
-      // 이미지를 빼면 공유 미리보기가 비므로 사이트 기본 OG 이미지로 채운다.
-      images: [frontMatter.header?.teaser ?? "/opengraph-image.png"],
+      images: [getOgImagePath(id)],
     },
   };
 }
@@ -68,7 +67,7 @@ export default async function Page({
     title: frontMatterData.title,
     excerpt: frontMatterData.excerpt,
     date: frontMatterData.date,
-    thumbnailImageUrl: frontMatterData.header?.teaser,
+    thumbnailImageUrl: getOgImagePath(id),
   });
 
   // 관련 포스트와 최신 글이 같은 글을 중복해서 보여주지 않도록 관련 포스트를 먼저 구해 뺀다.
