@@ -58,14 +58,14 @@ Promise.all([
 >
 > ![](/images/2024-11-10/Pasted%20image%2020241108152443.png)
 
-> **Promise.all의 인수에 있는 배열**은 꼭 Promise 객체가 아니어도 됩니다. `Promise.all([promise, 2, 3])`처럼 숫자를 넣으면 그 값을 그대로 소비 함수로 전달합니다.
+> Promise.all의 인수에 있는 배열은 꼭 Promise 객체가 아니어도 됩니다. `Promise.all([promise, 2, 3])`처럼 숫자를 넣으면 그 값을 그대로 소비 함수로 전달합니다.
 
 ### Promise.allSettled
 
 Promise.all은 하나라도 에러가 나면 전부 결과를 받지 못합니다. html, css, json이 전부 필요한 render 함수처럼 하나라도 없으면 의미가 없는 경우엔 이 방식이 유용하지만, `allSettled`는 하나가 에러 나더라도 다른 요청의 결과는 받을 수 있게 하려고 나왔습니다.
 
-1. 응답이 성공하였을 때 – `{status:"fulfilled", value:result}`
-2. 에러가 발생하였을 때 – `{status:"rejected", reason:error}`
+1. 응답이 성공하였을 때: `{status:"fulfilled", value:result}`
+2. 에러가 발생하였을 때: `{status:"rejected", reason:error}`
 
 ```js
 Promise.allSettled(urls.map((url) => fetch(url))).then((results) => {
@@ -99,7 +99,7 @@ Promise.race([
 
 ### Promise.resolve와 Promise.reject
 
-resolve와 reject 메서드는 async/await의 등장으로 잘 사용되지 않습니다. 하지만 이어질 폴리필을 이해하기 위해 한번 짚어보겠습니다. (`async function`은 리턴값을 무조건 Promise로 꺼내고, 내부에서 throw Error하면 rejected 상태의 Promise를 반환합니다.)
+resolve와 reject 메서드는 async/await의 등장으로 잘 사용되지 않습니다. 하지만 이어질 폴리필을 이해하기 위해 한번 짚어보겠습니다. (`async function`은 리턴값을 무조건 Promise로 감싸고, 내부에서 throw Error하면 rejected 상태의 Promise를 반환합니다.)
 
 #### Promise.resolve
 
@@ -187,7 +187,7 @@ fetch(url, {
 
 ### AbortController의 확장성
 
-하나의 controller를 여러 fetch에 등록해두면, 등록된 모든 fetch가 하나의 controller 신호를 따르게 됩니다. Promise.all을 통해 fetch와 다른 일반 Promise를 결합할 수도 있습니다.
+하나의 controller를 여러 fetch에 등록해두면, 등록된 모든 fetch가 하나의 controller 신호를 따르게 됩니다. Promise.all로 fetch와 다른 일반 Promise를 결합할 수도 있습니다.
 
 ```js
 let urls = [...];

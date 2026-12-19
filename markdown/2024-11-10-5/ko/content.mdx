@@ -58,7 +58,7 @@ Promise를 반환하는 loadScript에 바로 메서드를 연결해서 `loadScri
 
 ### thenable
 
-핸들러(executor, 소비 함수 등)는 Promise가 아니라 `thenable` 객체를 반환하기도 합니다. thenable 객체는 서드파티 라이브러리가 Promise와 호환 가능한 자체 객체를 구현할 수 있도록 나온 개념입니다.
+`then` 핸들러는 Promise 대신 `thenable` 객체를 반환할 수도 있고, executor에서도 `resolve(thenable)`처럼 thenable을 넘길 수 있습니다. thenable 객체는 서드파티 라이브러리가 Promise와 호환 가능한 자체 객체를 구현할 수 있도록 나온 개념입니다.
 
 ```js
 class Thenable {
@@ -75,7 +75,7 @@ new Promise((resolve) => resolve(1))
   .then((result) => {
     return new Thenable(result); // (*)
   })
-  .then(alert); // 1,000밀리 초 후 2를 보여줌
+  .then(alert); // 1,000밀리초 후 2를 보여줌
 ```
 
 ![](/images/2024-11-10/Pasted%20image%2020241110210716.png)

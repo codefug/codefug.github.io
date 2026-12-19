@@ -1,6 +1,6 @@
 ---
 title: "useCallback, useMemo는 왜 쓸까"
-excerpt: "내용이 같은 함수도 렌더링마다 새 주소를 받습니다. 두 훅을 성능 도구보다 참조를 고정하는 도구로 봐야 하는 이유와, 아무 데나 쓰면 안 되는 이유를 정리했습니다."
+excerpt: "함수를 의존성 배열에 넣으면 내용이 그대로여도 effect가 매번 다시 실행됩니다. useCallback과 useMemo를 어디에 쓰고 어디에는 쓰지 않을지 기준을 세웠습니다."
 date: "2026-01-18"
 categories:
   - react

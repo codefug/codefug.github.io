@@ -25,7 +25,7 @@ newFunction();
 
 > **콜백 함수**
 >
-> 주로 함수 안에 전달인자로 다른 함수에 전달되는 함수를 의미합니다. 일종의 루틴이나 동작을 완료하기 위해 외부 함수 내부에서 호출됩니다.
+> 다른 함수의 인수로 전달되는 함수를 의미합니다. 일종의 루틴이나 동작을 완료하기 위해 외부 함수 내부에서 호출됩니다.
 
 ```js
 function loadScript(src, callback) {
@@ -45,7 +45,7 @@ loadScript("/my/script.js", function () {
 });
 ```
 
-이 방식을 콜백 기반 비동기 프로그래밍이라고 합니다. loadScript에 콜백 함수를 전해줘서 newFunction이 비동기 실행과 나란히 일어날 수 있게 해줍니다.
+이 방식을 콜백 기반 비동기 프로그래밍이라고 합니다. loadScript에 콜백 함수를 전해주면 스크립트 로드가 끝난 뒤에 newFunction이 실행됩니다.
 
 ### 오류 우선 콜백
 
@@ -77,7 +77,7 @@ loadScript("/my/script.js", function (error, script) {
 
 ### 콜백 속 콜백, 그리고 콜백 지옥
 
-만약 두 개의 스크립트를 차례대로 불러오려 한다면 콜백 안에 콜백을 넣어야 합니다.
+만약 여러 개의 스크립트를 차례대로 불러오려 한다면 콜백 안에 콜백을 넣어야 합니다.
 
 ```js
 loadScript("/my/script.js", function (script) {
@@ -104,15 +104,15 @@ showCircle(150, 150, 100, (div) => {
 });
 ```
 
-> 콜백을 활용하면 해당 작업은 Microtask Queue가 아니라 Macrotask Queue로 이동합니다(`setTimeout`의 동작 방식). 둘의 차이는 시리즈 뒷부분에서 다룹니다.
+> 콜백이 어느 큐로 들어갈지는 콜백 자체가 아니라 콜백을 등록한 API가 정합니다. `setTimeout`이나 이벤트 핸들러에 넘긴 콜백은 Macrotask Queue로 들어갑니다. 두 큐의 차이는 [이전 편](/posts/2024-11-10-3)에서 다뤘습니다.
 
 ## Promise
 
-콜백 지옥 같은 문제를 근본적으로 풀기 위해 등장한 것이 Promise입니다. 시간이 얼마나 걸리든 상관없이, 약속한 결과를 만들어내는 "제작 코드"(예: 원격에서 스크립트를 불러오는 것처럼 시간이 걸리는 일)가 준비되었을 때, 그 결과를 기다렸다가 소비하는 "소비 코드"가 이를 사용할 수 있도록 해줍니다. 소비의 주체(함수)는 여럿이 될 수 있습니다.
+콜백 지옥 같은 문제를 풀기 위해 등장한 것이 Promise입니다. 시간이 얼마나 걸리든 상관없이, 약속한 결과를 만들어내는 "제작 코드"(예: 원격에서 스크립트를 불러오는 것처럼 시간이 걸리는 일)가 준비되었을 때, 그 결과를 기다렸다가 소비하는 "소비 코드"가 이를 사용할 수 있도록 해줍니다. 소비의 주체(함수)는 여럿이 될 수 있습니다.
 
 ```js
 let promise = new Promise(function (resolve, reject) {
-  // executor (제작 코드, '가수')
+  // executor (제작 코드)
 });
 
 // promise.then/catch/finally 등등
@@ -124,7 +124,7 @@ let promise = new Promise(function (resolve, reject) {
 
 executor에서는 상황에 따라 성공 시 결과 value와 함께 `resolve(value)`를, 에러 발생 시 에러 객체 error와 함께 `reject(error)`를 반드시 호출해야 합니다.
 
-new Promise 생성자가 반환하는 promise 객체는 PromiseState, PromiseResult라는 내부 프로퍼티를 가지며, resolve/reject 여부에 따라 그 값이 채워집니다.
+new Promise 생성자가 반환하는 promise 객체는 PromiseState, PromiseResult라는 내부 프로퍼티가 있고, resolve/reject 여부에 따라 그 값이 채워집니다.
 
 ![](/images/2024-11-10/Pasted%20image%2020241107195926.png)
 
@@ -141,7 +141,7 @@ let promise = new Promise(function (resolve, reject) {
 
 ### 주의사항
 
-1. **한번 처리된 Promise는 바뀌지 않습니다.**
+1. 한 번 처리된 Promise는 바뀌지 않습니다.
 
 ```js
 let promise = new Promise(function (resolve, reject) {
@@ -152,9 +152,9 @@ let promise = new Promise(function (resolve, reject) {
 });
 ```
 
-2. **Error 객체와 함께 reject해야 합니다.**
-3. **꼭 Promise가 비동기적인 것을 다루지 않아도 됩니다.** `resolve(123)`처럼 즉시 값을 전달하면 곧바로 이행 상태가 됩니다.
-4. **PromiseState와 PromiseResult는 내부 프로퍼티이기 때문에 직접 접근할 수 없습니다.**
+2. Error 객체와 함께 reject해야 합니다.
+3. Promise가 꼭 비동기 작업을 다뤄야 하는 것은 아닙니다. `resolve(123)`처럼 즉시 값을 전달하면 곧바로 이행 상태가 됩니다.
+4. PromiseState와 PromiseResult는 내부 프로퍼티이기 때문에 직접 접근할 수 없습니다.
 
 ### 소비 함수
 

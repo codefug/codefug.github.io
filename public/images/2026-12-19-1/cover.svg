@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" fill="none">
+  <!-- 서버가 내려준 가이드 데이터(블록 목록)를 확장 사이드 패널이 그대로 그린다 -->
+  <ellipse cx="200" cy="222" rx="172" ry="8" fill="#4f46e5" fill-opacity="0.12"/>
+  <!-- 가이드 데이터 -->
+  <rect x="26" y="66" width="112" height="140" rx="10" fill="#fff" stroke="#1e1b4b" stroke-width="3"/>
+  <text x="38" y="90" font-family="ui-monospace, monospace" font-size="14" font-weight="700" fill="#1e1b4b">{ }</text>
+  <rect x="96" y="78" width="30" height="16" rx="4" fill="#e0e7ff" stroke="#1e1b4b" stroke-width="2"/>
+  <text x="103" y="90" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#4f46e5">v1</text>
+  <rect x="38" y="104" width="10" height="10" rx="2" fill="#a5b4fc"/><rect x="54" y="105" width="68" height="8" rx="3" fill="#e5e7eb"/>
+  <rect x="38" y="122" width="10" height="10" rx="2" fill="#c7d2fe"/><rect x="54" y="123" width="56" height="8" rx="3" fill="#e5e7eb"/>
+  <rect x="38" y="140" width="10" height="10" rx="2" fill="#4f46e5"/><rect x="54" y="141" width="62" height="8" rx="3" fill="#e5e7eb"/>
+  <rect x="38" y="158" width="10" height="10" rx="2" fill="#818cf8"/><rect x="54" y="159" width="48" height="8" rx="3" fill="#e5e7eb"/>
+  <rect x="38" y="176" width="10" height="10" rx="2" fill="#a5b4fc"/><rect x="54" y="177" width="60" height="8" rx="3" fill="#e5e7eb"/>
+  <!-- 데이터가 패널로 -->
+  <path d="M146 136h40" stroke="#4f46e5" stroke-width="2.5" stroke-dasharray="5 5" stroke-linecap="round"/>
+  <path d="M181 129l7 7-7 7" stroke="#4f46e5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- 브라우저 창 -->
+  <rect x="196" y="50" width="180" height="158" rx="10" fill="#fff" stroke="#1e1b4b" stroke-width="3"/>
+  <path d="M206 50h160a10 10 0 0 1 10 10v12H196V60a10 10 0 0 1 10-10z" fill="#e0e7ff" stroke="#1e1b4b" stroke-width="3"/>
+  <circle cx="210" cy="61" r="3.5" fill="#818cf8"/><circle cx="222" cy="61" r="3.5" fill="#a5b4fc"/><circle cx="234" cy="61" r="3.5" fill="#c7d2fe"/>
+  <!-- 판매자센터 화면 -->
+  <rect x="208" y="86" width="56" height="8" rx="3" fill="#d1d5db"/>
+  <rect x="208" y="102" width="62" height="7" rx="3" fill="#e5e7eb"/>
+  <rect x="208" y="115" width="50" height="7" rx="3" fill="#e5e7eb"/>
+  <rect x="208" y="128" width="58" height="7" rx="3" fill="#e5e7eb"/>
+  <rect x="208" y="146" width="40" height="14" rx="4" fill="#e5e7eb"/>
+  <!-- 사이드 패널: 데이터의 블록이 같은 색으로 그려짐 -->
+  <rect x="280" y="72" width="96" height="136" fill="#eef2ff"/>
+  <path d="M280 72v136" stroke="#1e1b4b" stroke-width="2"/>
+  <rect x="290" y="84" width="60" height="10" rx="3" fill="#a5b4fc"/>
+  <rect x="290" y="102" width="74" height="7" rx="3" fill="#c7d2fe"/>
+  <rect x="290" y="114" width="64" height="7" rx="3" fill="#c7d2fe"/>
+  <rect x="290" y="130" width="74" height="30" rx="4" fill="#fff" stroke="#818cf8" stroke-width="2"/>
+  <path d="M290 145h74M322 130v30" stroke="#818cf8" stroke-width="1.5"/>
+  <rect x="290" y="172" width="74" height="18" rx="5" fill="#4f46e5"/>
+  <rect x="308" y="179" width="38" height="5" rx="2.5" fill="#fff"/>
+</svg>

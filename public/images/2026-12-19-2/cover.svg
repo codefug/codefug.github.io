@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" fill="none">
+  <!-- 셀러가 직접 화면을 조작하고, 확장 패널은 탭의 주소만 보고 지금 단계를 가리킨다 -->
+  <ellipse cx="200" cy="222" rx="172" ry="8" fill="#4f46e5" fill-opacity="0.12"/>
+  <!-- 브라우저 창 -->
+  <rect x="26" y="48" width="350" height="162" rx="10" fill="#fff" stroke="#1e1b4b" stroke-width="3"/>
+  <path d="M36 48h330a10 10 0 0 1 10 10v28H26V58a10 10 0 0 1 10-10z" fill="#e0e7ff" stroke="#1e1b4b" stroke-width="3"/>
+  <circle cx="42" cy="61" r="3.5" fill="#818cf8"/><circle cx="54" cy="61" r="3.5" fill="#a5b4fc"/><circle cx="66" cy="61" r="3.5" fill="#c7d2fe"/>
+  <!-- 주소창 -->
+  <rect x="40" y="69" width="200" height="12" rx="6" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+  <text x="50" y="79" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="#4f46e5">/account</text>
+  <!-- 판매자센터 화면과 셀러의 클릭 -->
+  <rect x="42" y="100" width="90" height="10" rx="3" fill="#d1d5db"/>
+  <rect x="42" y="120" width="180" height="8" rx="3" fill="#e5e7eb"/>
+  <rect x="42" y="134" width="160" height="8" rx="3" fill="#e5e7eb"/>
+  <rect x="42" y="148" width="170" height="8" rx="3" fill="#e5e7eb"/>
+  <rect x="42" y="168" width="64" height="20" rx="5" fill="#c7d2fe" stroke="#1e1b4b" stroke-width="2"/>
+  <path d="M92 176l0 22 6-6 5 10 5-2-5-10 8 0z" fill="#fff" stroke="#1e1b4b" stroke-width="2" stroke-linejoin="round"/>
+  <!-- 사이드 패널 단계 표시 -->
+  <rect x="276" y="86" width="100" height="124" fill="#eef2ff"/>
+  <path d="M276 86v124" stroke="#1e1b4b" stroke-width="2"/>
+  <path d="M296 108v72" stroke="#c7d2fe" stroke-width="3"/>
+  <circle cx="296" cy="108" r="7" fill="#a5b4fc" stroke="#1e1b4b" stroke-width="2"/>
+  <circle cx="296" cy="144" r="9" fill="#4f46e5" stroke="#1e1b4b" stroke-width="2"/>
+  <circle cx="296" cy="180" r="7" fill="#fff" stroke="#1e1b4b" stroke-width="2"/>
+  <rect x="312" y="104" width="50" height="8" rx="3" fill="#c7d2fe"/>
+  <rect x="312" y="139" width="54" height="10" rx="3" fill="#4f46e5"/>
+  <rect x="312" y="176" width="44" height="8" rx="3" fill="#e5e7eb"/>
+  <!-- 주소를 보고 단계를 고른다 -->
+  <path d="M244 75C268 80 262 132 284 142" stroke="#4f46e5" stroke-width="2.5" stroke-dasharray="5 5" stroke-linecap="round"/>
+  <path d="M276 145.5l8.5-3.5-3.5-8.5" stroke="#4f46e5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

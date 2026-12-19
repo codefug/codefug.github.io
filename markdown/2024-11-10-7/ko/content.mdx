@@ -18,7 +18,7 @@ alert("코드 종료");
 
 ### Microtask Queue
 
-이를 위해 ECMA에서는 `PromiseJobs`라는 내부 큐를 명시합니다(V8 엔진에서 부르는 이름인 Microtask Queue가 더 자주 쓰입니다). 먼저 들어온 작업을 먼저 실행하며(FIFO), 실행할 것이 아무것도 남아있지 않을 때만 큐에 있는 작업이 실행되기 시작합니다. 즉 어떤 Promise가 준비되었을 때 이 Promise의 `.then/catch/finally` 핸들러는 큐에 들어가고 아직 실행되지 않다가, 현재 코드에서 자유로운 상태가 되었을 때 자바스크립트 엔진이 큐에서 작업을 꺼내 실행합니다.
+이를 위해 ECMA에서는 `PromiseJobs`라는 내부 큐를 명시합니다(HTML 명세의 이름인 Microtask Queue가 더 자주 쓰입니다). 먼저 들어온 작업을 먼저 실행하며(FIFO), 실행할 것이 아무것도 남아있지 않을 때만 큐에 있는 작업이 실행되기 시작합니다. 즉 어떤 Promise가 준비되었을 때 이 Promise의 `.then/catch/finally` 핸들러는 큐에 들어가고 아직 실행되지 않다가, 현재 코드에서 자유로운 상태가 되었을 때 자바스크립트 엔진이 큐에서 작업을 꺼내 실행합니다.
 
 ![](/images/2024-11-10/Pasted%20image%2020241108195640.png)
 
@@ -54,7 +54,7 @@ window.addEventListener("unhandledrejection", (event) =>
 
 ## async, await
 
-Promise를 편하게 사용하기 위해 async, await 문법이 탄생했습니다.
+Promise를 편하게 사용하기 위해 async, await 문법이 나왔습니다.
 
 ### async function
 
@@ -86,9 +86,9 @@ f();
 
 Promise가 처리될 때까지 기다리는 동안 엔진은 다른 일(다른 스크립트 실행, 이벤트 처리)을 처리할 수 있기 때문에 CPU 리소스가 낭비되지 않습니다.
 
-> 즉 await는 `promise.then`보다 좀 더 세련되게 Promise의 result 값을 얻을 수 있게 해주는 문법입니다.
+> await를 쓰면 `promise.then`보다 간결하게 Promise의 result 값을 얻을 수 있습니다.
 
-이전 편의 fetch 체이닝 예제였던 showAvatar를 async/await 문법으로 정리하면 다음과 같습니다.
+5편의 fetch 체이닝 예제였던 showAvatar를 async/await 문법으로 정리하면 다음과 같습니다.
 
 ```js
 async function showAvatar(url) {
@@ -114,7 +114,7 @@ async function showAvatar(url) {
   return githubUser;
 }
 
-showAvatar();
+showAvatar("/article/promise-chaining/user.json");
 ```
 
 > await는 최상위 레벨 코드에서 동작하지 않으므로, 이를 위해 IIFE(Immediately Invoked Function Expression)를 사용할 수 있습니다.
@@ -183,7 +183,7 @@ let results = await Promise.all([
 
 ## 실행 순서 종합 문제
 
-비동기 관련 로직을 완벽하게 이해하기 위해 만들어 본 문제입니다. 각 큐(Microtask/Macrotask)와 Web API의 동작을 생각하면서 결과값이 무엇이고 왜 그런지 따라가 보겠습니다.
+비동기 관련 로직을 제대로 이해했는지 확인하려고 만들어 본 문제입니다. 각 큐(Microtask/Macrotask)와 Web API의 동작을 생각하면서 결과값이 무엇이고 왜 그런지 따라가 보겠습니다.
 
 ```js
 export const testFn = async () => {
@@ -232,11 +232,11 @@ export const testFn = async () => {
 
 - 큐에 쌓인 작업이 순서대로 실행되어 `4 "다음"`, `a`, `7`이 출력됩니다.
 
-**3단계. 500ms 경과, 세 번째 Macrotask 실행**
+**3단계. 500ms 경과, 두 번째 Macrotask 실행**
 
 - Web API에서 500ms 타이머가 끝나 `() => console.log(2)`가 Macrotask Queue로 이동해 실행되고, `2`가 출력됩니다. Microtask Queue가 비어있는 것을 확인하고 다음으로 넘어갑니다.
 
-**4단계. 5000ms 경과, 네 번째 Macrotask 실행**
+**4단계. 5000ms 경과, 세 번째 Macrotask 실행**
 
 - Web API에서 5000ms 타이머가 끝나 `() => console.log(4)`가 Macrotask Queue로 이동해 실행되고, `4`가 출력됩니다.
 
@@ -253,7 +253,7 @@ export const testFn = async () => {
 
 ## 마치며
 
-기존에는 비동기 코드가 Microtask Queue와 이벤트 루프를 활용해서 돌아간다는 정도만 알고 있었다면, 이번 시리즈를 통해 브라우저 렌더링 흐름과 함께 이해하면서 비동기 방식이 왜 필요한지를 더 정확히 알 수 있었습니다.
+기존에는 비동기 코드가 Microtask Queue와 이벤트 루프를 활용해서 돌아간다는 정도만 알고 있었다면, 이번 시리즈에서 브라우저 렌더링 흐름과 함께 이해하면서 비동기 방식이 왜 필요한지를 더 정확히 알 수 있었습니다.
 
 기본기를 탄탄하게 다지자는 생각으로 콜백부터 시작해 Promise, Promise API, async/await까지 촘촘하게 훑어봤고, 그 과정에서 파편화되어 있던 지식을 한데 모을 수 있었습니다. 이 기술이 왜 필요한지에 집중하다 보니 이전보다 좀 더 다양한 시각으로 비동기 코드를 볼 수 있게 되었습니다.
 
