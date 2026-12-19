@@ -3,3 +3,6 @@ allowBuilds:
   unrs-resolver: true
   "@parcel/watcher": true
   "@swc/core": true
+# @tailwindcss/typography가 취약한 6.0.10에 고정해 둔다. 상위가 풀면 지운다.
+overrides:
+  postcss-selector-parser@6: ^6.1.5
