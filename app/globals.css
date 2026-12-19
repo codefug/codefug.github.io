@@ -198,12 +198,3 @@
   overflow-x: auto;
 }
 
-/* 경력기술서는 흰 종이 문서라 다크 테마를 따르지 않는다. 공용 RichText의 dark: 변형은 컴포넌트에서 막을 수 없어 여기서 되돌린다. */
-.dark .career-document,
-.dark .career-document * {
-  color-scheme: light;
-}
-
-.dark .career-document strong {
-  color: rgb(17 24 39);
-}

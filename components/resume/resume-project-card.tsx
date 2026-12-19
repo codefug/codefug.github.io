@@ -58,13 +58,33 @@ function ProjectCategory({ category }: { category: Category }) {
 
 export default function ResumeProjectCard({
   projectKey,
+  categoryRange,
+  headless = false,
 }: {
   projectKey: ResumeProjectKey;
+  /** 카드가 한 장을 넘을 때 [시작, 끝) 범위의 카테고리만 싣는다. */
+  categoryRange?: [number, number?];
+  /** 앞 장에서 이어지는 카드는 제목, 소개, 업무, 스택을 다시 싣지 않는다. */
+  headless?: boolean;
 }) {
   const project: ResumeProject = RESUME.projects[projectKey];
   const { stack } = project;
   const tasks = project.tasks ?? [];
-  const categories = project.categories ?? [];
+  const categories = categoryRange
+    ? (project.categories ?? []).slice(...categoryRange)
+    : (project.categories ?? []);
+
+  if (headless) {
+    return (
+      <article className="py-2">
+        <div className="space-y-2.5">
+          {categories.map((cat, i) => (
+            <ProjectCategory key={cat.title ?? i} category={cat} />
+          ))}
+        </div>
+      </article>
+    );
+  }
 
   return (
     <article className="py-2">

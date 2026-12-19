@@ -38,7 +38,7 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-const RESUME_SCALE = 0.86;
+const RESUME_SCALE = 0.91;
 
 export default function Page() {
   return (
@@ -46,7 +46,7 @@ export default function Page() {
       <StructuredData jsonLd={createProfilePageStructuredData(PATH.RESUME)} />
       {/* ResumePage 하나가 인쇄 A4 한 장이다. 좁은 화면에서는 축소하지 않고 가로 스크롤로 넘긴다. */}
       <div className="flex w-fit min-w-full flex-col items-center gap-8 break-keep px-4 py-8 print:w-auto print:min-w-0 print:gap-0 print:p-0">
-        <ResumePage pageNumber={1} pageCount={2} scale={RESUME_SCALE}>
+        <ResumePage pageNumber={1} pageCount={3} scale={RESUME_SCALE}>
           <ResumeHeader className="mb-2" />
 
           <WorkExperienceSection>
@@ -54,20 +54,42 @@ export default function Page() {
               <CompanySection companyKey="allra" />
               <TeamSection companyKey="allra">
                 <KeepTogether className="mt-3">
-                  <ResumeProjectCard projectKey="allra" />
-                </KeepTogether>
-                <KeepTogether>
-                  <ResumeProjectCard projectKey="allraAdmin" />
-                </KeepTogether>
-                <KeepTogether>
-                  <ResumeProjectCard projectKey="allraAiAnalysis" />
+                  <ResumeProjectCard
+                    projectKey="allra"
+                    categoryRange={[0, 6]}
+                  />
                 </KeepTogether>
               </TeamSection>
             </div>
           </WorkExperienceSection>
         </ResumePage>
 
-        <ResumePage pageNumber={2} pageCount={2} scale={RESUME_SCALE}>
+        <ResumePage pageNumber={2} pageCount={3} scale={RESUME_SCALE}>
+          <WorkExperienceSection hideHeading>
+            {/* Allra 카드가 1장을 넘쳐 남은 성과와 같은 팀의 나머지 카드를 2장 맨 위로 이어 싣는다. */}
+            <KeepTogether>
+              <ResumeProjectCard
+                projectKey="allra"
+                categoryRange={[6]}
+                headless
+              />
+            </KeepTogether>
+            <KeepTogether>
+              <ResumeProjectCard projectKey="setupGuide" />
+            </KeepTogether>
+            <KeepTogether>
+              <ResumeProjectCard projectKey="allraAiAnalysis" />
+            </KeepTogether>
+            <KeepTogether>
+              <ResumeProjectCard projectKey="knack" />
+            </KeepTogether>
+            <KeepTogether>
+              <ResumeProjectCard projectKey="allraAdmin" />
+            </KeepTogether>
+          </WorkExperienceSection>
+        </ResumePage>
+
+        <ResumePage pageNumber={3} pageCount={3} scale={RESUME_SCALE}>
           <WorkExperienceSection hideHeading>
             <div>
               <CompanySection companyKey="pwc" />
@@ -81,7 +103,7 @@ export default function Page() {
               </TeamSection>
             </div>
           </WorkExperienceSection>
-          <KeepTogether className="mt-1">
+          <KeepTogether className="mt-4">
             <SideProjects />
           </KeepTogether>
           <div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-3">

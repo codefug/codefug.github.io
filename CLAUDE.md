@@ -29,7 +29,7 @@ date: "2026-05-27"
 categories:
   - react
 header:
-  teaser: /images/logos/Nextjs.png # OG 태그용
+  teaser: /images/logos/Nextjs.png # 기술 로고. 공유 미리보기에는 쓰지 않는다
 hidden: true # 선택. 발행하지 않는다 (페이지 자체를 만들지 않음)
 featured: true # 선택. 홈의 "대표 글" 목록에 올린다
 cover: /images/<id>/photo.webp # 선택. 본문 사진을 썸네일로 쓸 때만
@@ -47,6 +47,11 @@ cover: /images/<id>/photo.webp # 선택. 본문 사진을 썸네일로 쓸 때�
   바닥 그림자는 `fill="#4f46e5" fill-opacity="0.12"` (불투명한 연색은 다크 모드에서 떠 보인다).
 - 글의 핵심 장면을 구체적으로. 글자는 짧은 토큰만, 기술명과 회사명은 쓰지 않는다.
 - `rsvg-convert -w 600 -b '#eef2ff' cover.svg -o out.png`로 렌더링해 겹침을 확인한다.
+
+공유 미리보기(OG) 이미지는 `pnpm build`가 `scripts/og-images.mjs`로 이 그림(사진 커버 글은 그 사진)에서
+`public/og/<id>.jpg`를 만든다. 생성물이라 커밋하지 않는다.
+
+본문 이미지는 webp로 넣는다. 사진과 스크린샷은 가로 1600px 이하로 줄인다(정적 익스포트라 원본이 그대로 내려간다).
 
 `hidden: true`인 글은 **페이지가 생성되지 않는다.** 목록·검색·RSS·사이트맵에서 빠지는 것은 물론이고
 `/posts/<id>`로 직접 접근해도 404다. 내리기로 한 글이 주소를 아는 사람에게만 열려 있으면
@@ -67,7 +72,7 @@ cover: /images/<id>/photo.webp # 선택. 본문 사진을 썸네일로 쓸 때�
 
 - 다국어는 지원하지 않으므로 화면 문구는 쓰는 컴포넌트에 바로 적는다.
 - 여러 곳이 같이 쓰는 문구만 상수로 둔다. 사이트 제목, 설명, 저자명은 `constants/site.ts`, 메뉴 라벨과 설명은 `constants/navigation.ts`에 있다.
-- 이력서와 경력기술서 내용은 `content/resume.ts`, `content/career.ts`에 타입이 있는 데이터로 둔다.
+- 이력서 내용은 `content/resume.ts`에 타입이 있는 데이터로 둔다. 경력기술서는 두지 않는다(2026-12-19 삭제, 이력서 항목이 문제, 선택, 결과를 함께 담는다).
 
 ## 스타일
 
