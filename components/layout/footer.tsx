@@ -1,4 +1,5 @@
 import { Rss } from "lucide-react";
+import { useSyncExternalStore } from "react";
 import Email from "@/assets/icons/EmailIcon";
 import Github from "@/assets/icons/GithubIcon";
 import { AUTHOR_NAME_EN, CONTACT_EMAIL, GITHUB_URL } from "@/constants/site";
@@ -21,7 +22,16 @@ const FOOTER_LINKS = [
   },
 ];
 
+const subscribe = () => () => {};
+
 export default function Footer() {
+  // HTML은 빌드한 해에 만들어 둔다. 거기에 연도를 적으면 해가 바뀐 뒤 브라우저가 그린 것과 달라 React가 페이지를 다시 그린다.
+  const year = useSyncExternalStore(
+    subscribe,
+    () => new Date().getFullYear(),
+    () => null,
+  );
+
   return (
     <footer className="mt-6 border-t bg-background print:hidden">
       <div className="mx-auto flex flex-col items-center gap-3 px-4 py-5">
@@ -41,7 +51,8 @@ export default function Footer() {
           ))}
         </div>
         <p className="text-muted-foreground/60 text-xs">
-          © {new Date().getFullYear()} {AUTHOR_NAME_EN}
+          © <span className="inline-block min-w-[4ch]">{year}</span>{" "}
+          {AUTHOR_NAME_EN}
         </p>
       </div>
     </footer>
