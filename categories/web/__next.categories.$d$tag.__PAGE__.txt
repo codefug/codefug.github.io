@@ -1,0 +1,34 @@
+2:"$Sreact.fragment"
+3:"https://codefug.github.io/_next/static/chunks/2z1np4d_ysam3.js"
+4:"https://codefug.github.io/_next/static/chunks/0l0ml0ak8g0lt.js"
+5:"https://codefug.github.io/_next/static/chunks/0rx2ttukx-69d.js"
+6:"https://codefug.github.io/_next/static/chunks/0b-mf-qwu--ay.js"
+7:"https://codefug.github.io/_next/static/chunks/12cejww_k_t6l.js"
+8:"https://codefug.github.io/_next/static/chunks/3x0gexp6gqp_b.js"
+9:"https://codefug.github.io/_next/static/chunks/1qgy_ynmierv6.js"
+a:I[678681,["$3","$4","$5","$6","$7","$8","$9"],"default"]
+b:I[142076,["$3","$4","$5","$6","$7","$8","$9"],"default"]
+12:"https://codefug.github.io/_next/static/chunks/2q44_yhmvv_vt.js"
+13:I[349556,["$3","$4","$5","$6","$7","$8","$9","$12"],"CategoryPosts"]
+14:I[926908,["$3","$4","$5","$6","$7","$8","$9"],"OutletBoundary"]
+15:"$Sreact.suspense"
+18:"ViewportBoundary"
+19:I[926908,["$3","$4","$5","$6","$7","$8","$9"],"$18"]
+1a:"MetadataBoundary"
+1b:I[926908,["$3","$4","$5","$6","$7","$8","$9"],"$1a"]
+1c:I[316493,["$3","$4","$5","$6","$7","$8","$9"],"IconMark"]
+d:X
+d:C
+e:X
+11:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","$L13",null,{"scope":"category-web","label":"Web","posts":[{"title":"iOS에서만 인증 팝업이 열리지 않았다","excerpt":"데스크톱에서는 멀쩡한 인증 팝업이 iOS에서만 열리지 않았습니다. 원인은 금방 찾았지만, 고치는 일은 한 줄로 끝나지 않았습니다.","date":"2026-09-26","categories":["web"],"header":{"teaser":"/images/logos/JS.svg"},"id":"2026-09-26","readingTime":7,"cover":"/images/2026-09-26/cover.svg"},{"title":"로드밸런서 뒤에서 502가 무작위로 뜬다면","excerpt":"특정 요청도, 붐비는 시간대도 아닌데 502가 간헐적으로 떴고 다시 보내면 멀쩡했습니다. 무작위처럼 보이는 이 오류는 어디서 생긴 걸까요?","date":"2026-08-17","categories":["web"],"header":{"teaser":"/images/logos/aws.png"},"id":"2026-08-17","readingTime":6,"cover":"/images/2026-08-17/cover.svg"},{"title":"구조화된 데이터는 왜 필요할까","excerpt":"검색엔진은 페이지를 읽을 수는 있어도 그 안의 숫자가 무엇을 뜻하는지는 모릅니다. 메타 태그를 다 넣어도 검색 결과가 파란 링크 한 줄에 머무는 이유를 정리했습니다.","date":"2026-08-15","categories":["web"],"header":{"teaser":"/images/2026-08-15/json-ld-to-rich-result.png"},"id":"2026-08-15","readingTime":6,"cover":"/images/2026-08-15/cover.svg"}]}],[["$","script","script-0",{"src":"https://codefug.github.io/_next/static/chunks/2q44_yhmvv_vt.js","async":true}]],["$","$L14",null,{"children":["$","$15",null,{"name":"Next.MetadataOutlet","children":"$@16"}]}]]}],"p":"$@17","v":null,"s":"$e"}}]]
+f:[["children",{"s":{"n":"tag","t":"d","k":"web","s":[]},"h":131168,"d":{"r":["$","$2","c",{"children":[null,["$","$La",null,{"parallelRouterKey":"children","template":["$","$Lb",null,{}]}]]}],"p":"$@10","v":"$d","s":"$e"},"c":"$Q11"}]]
+1:[["children",{"s":"categories","h":262208,"d":{"r":["$","$2","c",{"children":[null,["$","$La",null,{"parallelRouterKey":"children","template":["$","$Lb",null,{}]}]]}],"p":"$@c","v":"$d","s":"$e"},"c":"$Qf"}]]
+0:{"t":{"t":{"s":"","h":262164,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L19",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1b",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$15",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Web 글"}],["$","meta","1",{"name":"description","content":"Web 카테고리의 글 목록입니다."}],["$","meta","2",{"name":"author","content":"이승현"}],["$","meta","3",{"name":"keywords","content":"개발,프로그래밍,React,Next.js,JavaScript,TypeScript,블로그"}],["$","meta","4",{"name":"creator","content":"이승현"}],["$","meta","5",{"name":"publisher","content":"이승현"}],["$","link","6",{"rel":"canonical","href":"https://codefug.github.io/categories/web/"}],["$","meta","7",{"property":"og:title","content":"이승현 블로그"}],["$","meta","8",{"property":"og:description","content":"기술 기록과, 기술 밖에서 생각하고 겪은 것을 남기는 이승현의 블로그"}],["$","meta","9",{"property":"og:url","content":"https://codefug.github.io/"}],["$","meta","10",{"property":"og:image","content":"https://codefug.github.io/opengraph-image.png?opengraph-image.1q2u25h0615im.png"}],["$","meta","11",{"property":"og:image:type","content":"image/png"}],["$","meta","12",{"property":"og:image:width","content":"1200"}],["$","meta","13",{"property":"og:image:height","content":"630"}],["$","meta","14",{"property":"og:type","content":"website"}],["$","meta","15",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","16",{"name":"twitter:title","content":"이승현 블로그"}],["$","meta","17",{"name":"twitter:description","content":"기술 기록과, 기술 밖에서 생각하고 겪은 것을 남기는 이승현의 블로그"}],["$","meta","18",{"name":"twitter:image","content":"https://codefug.github.io/twitter-image.png?twitter-image.1q2u25h0615im.png"}],["$","meta","19",{"name":"twitter:image:type","content":"image/png"}],["$","meta","20",{"name":"twitter:image:width","content":"1200"}],["$","meta","21",{"name":"twitter:image:height","content":"630"}],["$","link","22",{"rel":"icon","href":"/icon.ico?icon.41dpu4x_8e2g9.ico","sizes":"32x32","type":"image/x-icon"}],["$","link","23",{"rel":"apple-touch-icon","href":"/apple-icon.png?apple-icon.33w5dzpu08b1k.png","sizes":"32x32","type":"image/png"}],["$","$L1c","24",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1d","v":null,"s":"$e"}},"u":"$@1e","b":"SNNIL8pP4CRUBn0Z84_DR"}
+16:null
+1e:true
+e:300
+e:C
+10:"$undefined"
+c:"$undefined"
+1d:"$undefined"
+17:"$undefined"
