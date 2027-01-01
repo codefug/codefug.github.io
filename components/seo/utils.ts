@@ -1,13 +1,19 @@
 import type { Metadata } from "next";
 import type { Graph } from "schema-dts";
+import { IMAGE, IMAGE_SIZE } from "@/constants/image";
+import { PATH } from "@/constants/path";
 import {
+  AUTHOR_HANDLE,
   AUTHOR_NAME,
+  AUTHOR_ROLE,
   SITE_URL as BASE_URL,
   GITHUB_URL,
+  INSTAGRAM_URL,
+  LINKEDIN_URL,
   SITE_DESCRIPTION,
   SITE_TITLE,
 } from "@/constants/site";
-import { RESUME } from "@/content/resume";
+import { ABOUT } from "@/content/about";
 import type { FrontMatter } from "@/types/post";
 
 // 하위 세그먼트의 openGraph는 상위와 병합되지 않고 통째로 교체되므로 공통값을 매번 펼쳐 넣는다.
@@ -24,6 +30,21 @@ export function createAlternateLinks(path: string): Metadata["alternates"] {
   };
 }
 
+/** 홈의 구조화 데이터에 담는 최신 글 수. */
+const LISTED_POST_COUNT = 10;
+
+/** schema.org는 크기를 글자로 적는다. */
+const toSchemaSize = ({
+  width,
+  height,
+}: {
+  width: number;
+  height: number;
+}) => ({
+  width: String(width),
+  height: String(height),
+});
+
 interface BlogPostData {
   id: string;
   title: string;
@@ -33,10 +54,10 @@ interface BlogPostData {
 }
 
 export function createBlogPostStructuredData(data: BlogPostData): Graph {
-  const blogUrl = `${BASE_URL}/posts/${data.id}`;
+  const blogUrl = `${BASE_URL}${PATH.POST_DETAIL(data.id)}`;
   const imageUrl = data.thumbnailImageUrl
     ? `${BASE_URL}${data.thumbnailImageUrl}`
-    : `${BASE_URL}/images/me.jpg`;
+    : `${BASE_URL}${IMAGE.PROFILE}`;
 
   return {
     "@context": "https://schema.org",
@@ -50,8 +71,7 @@ export function createBlogPostStructuredData(data: BlogPostData): Graph {
         image: {
           "@type": "ImageObject",
           url: imageUrl,
-          width: "1200",
-          height: "630",
+          ...toSchemaSize(IMAGE_SIZE.POST_OG),
         },
         author: {
           "@type": "Person",
@@ -64,9 +84,8 @@ export function createBlogPostStructuredData(data: BlogPostData): Graph {
           url: BASE_URL,
           logo: {
             "@type": "ImageObject",
-            url: `${BASE_URL}/images/me.jpg`,
-            width: "512",
-            height: "512",
+            url: `${BASE_URL}${IMAGE.PROFILE}`,
+            ...toSchemaSize(IMAGE_SIZE.PROFILE),
           },
         },
         datePublished: new Date(data.date).toISOString(),
@@ -93,7 +112,7 @@ export function createBlogPostStructuredData(data: BlogPostData): Graph {
             "@type": "ListItem",
             position: 2 as const,
             item: {
-              "@id": `${BASE_URL}/posts`,
+              "@id": `${BASE_URL}${PATH.POSTS}`,
               name: "블로그",
             },
           },
@@ -120,20 +139,19 @@ export function createProfilePageStructuredData(path: string) {
       "@type": "Person" as const,
       "@id": `${BASE_URL}#author`,
       name: AUTHOR_NAME,
-      alternateName: "codefug",
-      description: RESUME.summary,
+      alternateName: AUTHOR_HANDLE,
+      description: ABOUT.lead,
       url: BASE_URL,
       image: {
         "@type": "ImageObject" as const,
-        url: `${BASE_URL}/images/me.jpg`,
-        width: "512",
-        height: "512",
+        url: `${BASE_URL}${IMAGE.PROFILE}`,
+        ...toSchemaSize(IMAGE_SIZE.PROFILE),
       },
-      jobTitle: "Web Frontend Developer",
+      jobTitle: AUTHOR_ROLE,
       worksFor: {
         "@type": "Organization" as const,
         name: "Allra Fintech",
-        url: "https://www.allra.kr",
+        url: "https://allrafintech.co.kr",
       },
       alumniOf: [
         {
@@ -158,11 +176,7 @@ export function createProfilePageStructuredData(path: string) {
         "Testing",
         "CI/CD",
       ],
-      sameAs: [
-        GITHUB_URL,
-        "https://www.linkedin.com/in/lee-seung-hyun-568565269/",
-        "https://www.instagram.com/happy_fug/",
-      ],
+      sameAs: [GITHUB_URL, LINKEDIN_URL, INSTAGRAM_URL],
     },
   };
 }
@@ -175,7 +189,7 @@ export function createBlogItemListStructuredData(posts: FrontMatter[]): Graph {
         "@type": "Blog",
         "@id": `${BASE_URL}#website`,
         name: SITE_TITLE,
-        alternateName: "codefug",
+        alternateName: AUTHOR_HANDLE,
         description: SITE_DESCRIPTION,
         url: BASE_URL,
         inLanguage: "ko-KR",
@@ -189,46 +203,45 @@ export function createBlogItemListStructuredData(posts: FrontMatter[]): Graph {
           "@id": `${BASE_URL}#author`,
           name: AUTHOR_NAME,
         },
-        blogPost: posts.slice(0, 10).map((post) => ({
+        blogPost: posts.slice(0, LISTED_POST_COUNT).map((post) => ({
           "@type": "BlogPosting",
-          "@id": `${BASE_URL}/posts/${post.id}`,
+          "@id": `${BASE_URL}${PATH.POST_DETAIL(post.id)}`,
         })),
       },
       {
         "@type": "ItemList",
         "@id": `${BASE_URL}#blogposts`,
-        itemListElement: posts.slice(0, 10).map((post, index) => {
-          const imageUrl = post.header?.teaser
-            ? `${BASE_URL}${post.header.teaser}`
-            : `${BASE_URL}/images/me.jpg`;
+        itemListElement: posts
+          .slice(0, LISTED_POST_COUNT)
+          .map((post, index) => {
+            const imageUrl = `${BASE_URL}${IMAGE.POST_OG(post.id)}`;
 
-          return {
-            "@type": "ListItem" as const,
-            position: index + 1,
-            item: {
-              "@type": "BlogPosting" as const,
-              "@id": `${BASE_URL}/posts/${post.id}`,
-              url: `${BASE_URL}/posts/${post.id}`,
-              headline: post.title,
-              name: post.title,
-              description: post.excerpt,
-              image: {
-                "@type": "ImageObject" as const,
-                url: imageUrl,
-                width: "1200",
-                height: "630",
+            return {
+              "@type": "ListItem" as const,
+              position: index + 1,
+              item: {
+                "@type": "BlogPosting" as const,
+                "@id": `${BASE_URL}${PATH.POST_DETAIL(post.id)}`,
+                url: `${BASE_URL}${PATH.POST_DETAIL(post.id)}`,
+                headline: post.title,
+                name: post.title,
+                description: post.excerpt,
+                image: {
+                  "@type": "ImageObject" as const,
+                  url: imageUrl,
+                  ...toSchemaSize(IMAGE_SIZE.POST_OG),
+                },
+                author: {
+                  "@type": "Person" as const,
+                  "@id": `${BASE_URL}#author`,
+                  name: AUTHOR_NAME,
+                  url: BASE_URL,
+                },
+                datePublished: new Date(post.date).toISOString(),
+                inLanguage: "ko-KR",
               },
-              author: {
-                "@type": "Person" as const,
-                "@id": `${BASE_URL}#author`,
-                name: AUTHOR_NAME,
-                url: BASE_URL,
-              },
-              datePublished: new Date(post.date).toISOString(),
-              inLanguage: "ko-KR",
-            },
-          };
-        }),
+            };
+          }),
       },
     ],
   };
