@@ -1,13 +1,14 @@
 "use client";
 
 import { ChevronDown } from "lucide-react";
-import { memo, useState } from "react";
+import { memo, type ReactNode, useState, ViewTransition } from "react";
 import type { ViewMode } from "@/hooks/use-view-mode";
 import type { FrontMatter } from "@/types/post";
 import PostCard from "../post-card/post-card";
 import PostListItem from "../post-card/post-list-item";
 
-const POST_ITEM_PER_PAGE = 8;
+/** 글을 읽고 돌아왔을 때 보던 자리가 남도록, 웬만하면 버튼 없이 한 번에 보인다. */
+const POST_ITEM_PER_PAGE = 24;
 
 const PostGallery = memo(function PostGallery({
   postInfoList,
@@ -30,15 +31,19 @@ const PostGallery = memo(function PostGallery({
   return (
     <>
       {viewMode === "grid" ? (
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           {visibleList.map((postInfo) => (
-            <PostCard key={postInfo.id} post={postInfo} />
+            <GalleryItem key={postInfo.id}>
+              <PostCard post={postInfo} />
+            </GalleryItem>
           ))}
         </div>
       ) : (
-        <div className="flex flex-col gap-3">
+        <div className="-mt-6 flex flex-col divide-y divide-border">
           {visibleList.map((postInfo) => (
-            <PostListItem key={postInfo.id} post={postInfo} />
+            <GalleryItem key={postInfo.id}>
+              <PostListItem post={postInfo} />
+            </GalleryItem>
           ))}
         </div>
       )}
@@ -46,7 +51,7 @@ const PostGallery = memo(function PostGallery({
         <button
           type="button"
           onClick={() => setPage((p) => p + 1)}
-          className="mt-4 flex w-full items-center justify-center gap-1.5 rounded-lg border border-border border-dashed py-2.5 text-muted-foreground text-sm transition-colors hover:cursor-pointer hover:border-primary/40 hover:text-primary"
+          className="press mt-8 flex h-12 w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-muted font-medium text-sm hover:bg-foreground/10"
         >
           {moreLabel}
           <ChevronDown className="h-4 w-4" aria-hidden="true" />
@@ -55,5 +60,19 @@ const PostGallery = memo(function PostGallery({
     </>
   );
 });
+
+/** 분류를 고르면 빠지는 글은 사라지고 남는 글은 새 자리로 옮겨 간다. */
+function GalleryItem({ children }: { children: ReactNode }) {
+  return (
+    <ViewTransition
+      enter="item-enter"
+      exit="item-exit"
+      update="item-move"
+      default="none"
+    >
+      <div className="reveal">{children}</div>
+    </ViewTransition>
+  );
+}
 
 export default PostGallery;

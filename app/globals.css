@@ -357,6 +357,18 @@
   animation-duration: 320ms;
   animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
 }
+/* 목록 거르기와 보기 방식 바꾸기(components/post-gallery/post-gallery.tsx). */
+::view-transition-group(.item-move) {
+  animation-duration: 260ms;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+::view-transition-old(.item-exit) {
+  animation: fade-out 120ms ease-in both;
+}
+::view-transition-new(.item-enter) {
+  animation: rise-in 220ms ease-out 80ms both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*),
   ::view-transition-old(*),
