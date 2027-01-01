@@ -1,0 +1,11 @@
+language js
+
+// 주소와 그림의 위치를 한곳에서 바꿀 수 있게 한다. 글 본문(mdx)의 링크는 scripts/check-content.mjs가 본다.
+or {
+  JsxString(),
+  JsStringLiteralExpression(),
+  JsTemplateChunkElement()
+} as $text where {
+  $text <: r"(?s)[\x22']?/(?:posts|series|categories|groups|play|about|resume|search|rss\.xml|contact\.vcf|images|og)(?:[/?#\x22'].*)?",
+  register_diagnostic(span=$text, message="주소는 constants/path.ts의 PATH, 그림은 constants/image.ts의 IMAGE를 쓴다.", severity="error")
+}

@@ -9,6 +9,22 @@
     "ignoreUnknown": false,
     "includes": ["**", "!public", "!assets", "!out", "!.next", "!coverage"]
   },
+  "plugins": [
+    {
+      "path": "./lint/no-raw-address.grit",
+      "includes": [
+        "**/app/**/*.{ts,tsx}",
+        "**/components/**/*.{ts,tsx}",
+        "**/constants/**/*.ts",
+        "**/content/**/*.ts",
+        "**/hooks/**/*.{ts,tsx}",
+        "**/lib/**/*.{ts,tsx}",
+        "**/provider/**/*.tsx",
+        "!**/constants/path.ts",
+        "!**/constants/image.ts"
+      ]
+    }
+  ],
   "overrides": [
     {
       "includes": [
