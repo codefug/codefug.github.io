@@ -251,6 +251,24 @@
   }
 }
 
+/* 0.2초 안에 끝나면 보이지 않는다(components/ui/loading-bar.tsx). */
+.loading-bar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 60;
+  height: 3px;
+  transform-origin: left;
+  animation: loading-bar 8s cubic-bezier(0.1, 0.8, 0.2, 1) 200ms both;
+}
+@keyframes loading-bar {
+  from {
+    scale: 0 1;
+  }
+  to {
+    scale: 0.95 1;
+  }
+}
+
 /* 페이지 이동(components/layout/page-transition.tsx). 앞 화면은 짧게 빠져 기다리는 느낌을 주지 않는다. */
 ::view-transition-old(.page-exit) {
   animation: fade-out 90ms ease-in both;
