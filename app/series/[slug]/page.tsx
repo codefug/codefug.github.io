@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageTransition } from "@/components/layout/page-transition";
 import { createAlternateLinks } from "@/components/seo/utils";
 import { SeriesDetail } from "@/components/series/series-detail";
 import { requireSeriesInfo, SERIES_SLUGS } from "@/constants/categories";
@@ -17,7 +18,7 @@ export async function generateMetadata({
   return {
     title: info.name,
     description: info.description,
-    alternates: createAlternateLinks(`${PATH.SERIES}/${slug}`),
+    alternates: createAlternateLinks(PATH.SERIES_DETAIL(slug)),
   };
 }
 
@@ -29,7 +30,11 @@ export default async function Page({
   const { slug } = await params;
   const posts = getPostsByTag(getFrontMatterList(), slug);
 
-  return <SeriesDetail slug={slug} posts={posts} />;
+  return (
+    <PageTransition>
+      <SeriesDetail slug={slug} posts={posts} />
+    </PageTransition>
+  );
 }
 
 export function generateStaticParams() {

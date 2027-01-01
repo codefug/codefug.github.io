@@ -1,5 +1,6 @@
 import { ArrowLeft, Layers } from "lucide-react";
 import Link from "next/link";
+import { LinkPending } from "@/components/layout/link-pending";
 import { requireSeriesInfo } from "@/constants/categories";
 import { PATH } from "@/constants/path";
 import type { FrontMatter } from "@/types/post";
@@ -49,11 +50,12 @@ export function SeriesDetail({
 function SeriesPostItem({ post, order }: { post: FrontMatter; order: number }) {
   return (
     <Link
-      href={`${PATH.POSTS}/${post.id}`}
-      aria-label={`${post.title} 포스트 읽기`}
+      href={PATH.POST_DETAIL(post.id)}
+      aria-label={`${post.title} 글 읽기`}
       rel="bookmark"
-      className="group flex gap-4 rounded-xl border border-border p-4 transition-all duration-200 hover:border-primary/40 hover:bg-primary/5"
+      className="group press flex gap-4 rounded-xl border border-border p-4 transition-all duration-200 hover:border-primary/40 hover:bg-primary/5"
     >
+      <LinkPending />
       <span
         className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/10 font-semibold text-primary text-xs transition-colors group-hover:bg-primary group-hover:text-primary-foreground"
         aria-hidden="true"
