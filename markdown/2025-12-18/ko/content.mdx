@@ -1,0 +1,141 @@
+검색 결과에는 제목과 설명만 나오는 페이지도 있고, 별점이나 조리 시간까지 나오는 페이지도 있습니다. 사람은 본문의 4.8이 별점이라는 것을 바로 알지만, 검색엔진은 가격인지 버전 번호인지 확신하지 못합니다. 이 숫자가 무엇인지 검색엔진이 알아보는 형식으로 적어 주는 것이 구조화 데이터입니다.
+
+올라 선정산 서비스에는 이 정보가 없었습니다. 넣는 방법은 어렵지 않습니다. 페이지에 JSON을 담은 `<script>` 태그 하나를 더하면 됩니다.
+
+그런데 틀려도 티가 나지 않습니다. 속성 이름에 오타가 있어도, 글 제목을 고치고 구조화 데이터는 그대로 두어도 화면은 멀쩡하고 오류도 나지 않습니다. 그래서 사람이 확인하지 않아도 지켜지는 구조를 만들었습니다.
+
+## 화면과 같은 데이터로 만든다
+
+블로그 글의 제목은 여러 곳에 나갑니다. 화면, 검색 결과의 제목, 메신저에 공유했을 때 보이는 카드, 그리고 구조화 데이터입니다. 따로 적으면 언젠가 하나는 어긋납니다. 구글도 [독자에게 보이지 않는 내용은 구조화 데이터에 넣지 말라고](https://developers.google.com/search/docs/appearance/structured-data/sd-policies?hl=ko) 안내합니다.
+
+그래서 구조화 데이터를 손으로 적지 않고, 화면을 그리는 글 데이터로 만들었습니다.
+
+![글 데이터 하나에서 화면, 검색 결과의 제목과 설명, 공유 카드, 구조화 데이터가 모두 만들어진다. 글을 고치면 네 곳이 함께 바뀐다](/images/2025-12-18/one-source.webp)
+
+```tsx
+// 단순화한 코드입니다
+const getPost = cache(fetchPost) // 한 요청 안에서는 한 번만 불러온다
+
+export async function generateMetadata({ params }) {
+  const { id } = await params
+  return postMetadata(await getPost(id))
+}
+
+export default async function PostPage({ params }) {
+  const { id } = await params
+  const post = await getPost(id)
+
+  return (
+    <>
+      <PostView id={id} />
+      <StructuredData jsonLd={blogPosting(post)} />
+    </>
+  )
+}
+```
+
+메타데이터와 본문이 같은 글을 각각 필요로 하지만, `cache`로 감싸서 API는 한 번만 부릅니다.
+
+모르는 값은 채우지 않습니다. 발행일이 없는 글에 오늘 날짜를 넣으면 검색엔진에 틀린 날짜를 알려 주게 됩니다. 그런 속성은 아예 빼고 내보냅니다.
+
+구조화 데이터를 HTML 태그의 속성으로 섞어 적는 방식도 있습니다. 하지만 디자인을 고치면서 태그를 옮기면 함께 깨질 수 있습니다. 화면과 따로 움직이는 JSON-LD를 고른 이유입니다.
+
+## 속성 이름은 타입이 검사한다
+
+발행일의 속성 이름은 `datePublished`입니다. `publishedDate`로 적어도 페이지는 잘 뜨고, 검색엔진은 모르는 속성이라 읽지 않습니다. 이런 오타는 리뷰에서도 놓치기 쉽습니다.
+
+schema.org의 타입을 옮겨 둔 `schema-dts`를 써서, 이름이 틀리면 타입 오류가 나게 했습니다.
+
+```ts
+import type { Graph } from 'schema-dts'
+
+// 단순화한 코드입니다
+const blogPosting = (post: Post) =>
+  ({
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BlogPosting',
+        headline: post.title,
+        ...(post.publishedAt && { datePublished: post.publishedAt }),
+      },
+    ],
+  }) satisfies Graph
+```
+
+`datePublished`를 `publishedDate`로 바꿔 적으면 이렇게 나옵니다.
+
+```text
+error TS2353: Object literal may only specify known properties,
+and 'publishedDate' does not exist in type 'BlogPostingLeaf'.
+```
+
+타입은 이름과 형태만 봅니다. 구글이 리치 결과에 꼭 필요하다고 보는 속성이 빠졌는지는 [리치 결과 테스트](https://search.google.com/test/rich-results)로 따로 확인했습니다.
+
+## 페이지가 실제로 보여 주는 것만 적는다
+
+어떤 종류의 페이지라고 알려 줄지도 화면을 기준으로 정했습니다. 홈은 회사를 소개하는 `Organization`, 블로그 글은 `BlogPosting`입니다.
+
+자주 하는 질문 목록에는 `FAQPage`가 어울려 보입니다. 그런데 `FAQPage`에는 질문과 답이 함께 있어야 합니다. 올라 서비스의 목록에는 질문만 있고, 답은 눌러서 들어간 페이지에 있습니다. 목록에 없는 답을 적는 대신 `WebPage`로 두고, 답이 있는 상세 페이지에 `Article`을 붙였습니다.
+
+상세 페이지에는 질문과 답이 모두 있어 `FAQPage`를 쓸 수도 있습니다. 하지만 구글은 [2023년부터 FAQ 표시를 공신력 있는 정부와 건강 분야 사이트로 제한했습니다](https://developers.google.com/search/blog/2023/08/howto-faq-changes). 올라 서비스에서는 써도 검색 결과가 거의 달라지지 않으니, 글 한 편을 보여 주는 화면에는 `Article`이 맞습니다.
+
+## 빠뜨린 값은 기본값이 채운다
+
+공유 카드에 쓰는 메타데이터에도 티가 나지 않는 실수가 있었습니다. Next.js는 레이아웃과 페이지의 메타데이터를 합치지만, `openGraph`처럼 안에 값이 여럿인 것은 [페이지 쪽으로 전부 바꿉니다](https://nextjs.org/docs/app/api-reference/functions/generate-metadata#merging). 페이지에서 제목만 적으면 레이아웃에 적어 둔 이미지와 사이트 이름이 사라집니다.
+
+그래서 페이지마다 같은 이미지와 언어 설정을 복사해 두고 있었고, 일부가 빠진 페이지도 있었습니다.
+
+```ts
+// 전: 단순화한 코드입니다
+export const metadata: Metadata = {
+  title: '정산달력',
+  openGraph: {
+    title: '정산달력',
+    url: '/calendar',
+    // 여기부터는 페이지마다 똑같이 복사한 값이다
+    siteName: '올라',
+    locale: 'ko_KR',
+    images: [{ url: '/og-image.png', width: 1200, height: 630 }],
+  },
+}
+```
+
+복사해 둔 값을 지우고, 기본값과 합쳐 주는 함수 하나를 거치게 했습니다.
+
+```ts
+// 후: 단순화한 코드입니다
+const withDefaults = (page: Metadata): Metadata => ({
+  ...page,
+  openGraph: { ...DEFAULT.openGraph, ...page.openGraph },
+  twitter: { ...DEFAULT.twitter, ...page.twitter },
+})
+
+// 페이지는 자기만의 값만 적는다
+export const metadata = withDefaults({
+  title: '정산달력',
+  openGraph: { title: '정산달력', url: '/calendar' },
+})
+```
+
+새 페이지를 만드는 사람은 공유 카드에 무엇이 필요한지 외우지 않아도 됩니다.
+
+## 결과
+
+홈과 서비스 소개, 블로그, 자주 하는 질문까지 검색엔진이 각 페이지가 무엇인지 알아볼 수 있게 됐습니다. 글을 고치면 화면과 공유 카드, 구조화 데이터가 함께 바뀝니다.
+
+속성 이름을 틀리면 배포하기 전에 타입 오류로 드러나, 코드를 쓰는 자리에서 바로 고칩니다.
+
+## 마치며
+
+검색 결과와 공유 카드도 사용자가 서비스를 만나는 화면입니다. 하지만 개발하는 동안에는 보이지 않습니다. 페이지가 멀쩡하다고 일이 끝난 것이 아니었습니다.
+
+이제 눈에 보이지 않는 결과물을 만들 때는, 틀렸을 때 무엇이 알려 줄지부터 정합니다.
+
+## 참고 자료
+
+- [Google Search Central — 구조화된 데이터 마크업 소개](https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data?hl=ko)
+- [Google Search Central — 구조화된 데이터 일반 가이드라인](https://developers.google.com/search/docs/appearance/structured-data/sd-policies?hl=ko)
+- [Google Search Central — FAQ와 How-to 리치 결과 변경](https://developers.google.com/search/blog/2023/08/howto-faq-changes)
+- [Next.js — JSON-LD](https://nextjs.org/docs/app/guides/json-ld)
+- [Next.js — generateMetadata의 병합 방식](https://nextjs.org/docs/app/api-reference/functions/generate-metadata#merging)
