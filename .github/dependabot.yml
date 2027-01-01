@@ -25,22 +25,22 @@ updates:
           - "react-dom"
           - "@types/react"
           - "@types/react-dom"
-      radix-ui:
+      base-ui:
         patterns:
-          - "@radix-ui/*"
+          - "@base-ui/*"
       tailwind:
         patterns:
           - "tailwindcss"
           - "@tailwindcss/*"
           - "tailwind-merge"
-          - "tailwindcss-animate"
+          - "tw-animate-css"
           - "postcss"
       mdx:
         patterns:
           - "@mdx-js/*"
           - "remark-*"
           - "rehype-*"
-          - "gray-matter"
+          - "@11ty/gray-matter"
       # 나머지는 patch/minor만 한 PR로 모으고, major는 개별 PR로 분리
       minor-and-patch:
         update-types:

@@ -28,10 +28,6 @@
     "@mdx-js/react": "^3.1.1",
     "@next/mdx": "^16.5.3",
     "@next/third-parties": "^16.5.3",
-    "@radix-ui/react-collapsible": "^1.2.6",
-    "@radix-ui/react-dialog": "^1.3.6",
-    "@radix-ui/react-slot": "^1.5.4",
-    "@radix-ui/react-tooltip": "^1.5.1",
     "canvas-confetti": "^1.9.4",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
@@ -40,12 +36,10 @@
     "date-fns": "^4.4.0",
     "es-hangul": "^2.4.0",
     "es-toolkit": "^1.54.0",
-    "gray-matter": "^4.0.3",
     "js-base64": "^3.9.11",
     "lucide-react": "^1.96.0",
     "mermaid": "^13.0.0",
     "minisearch": "^7.3.0",
-    "motion": "^15.0.3",
     "next": "^16.5.3",
     "next-themes": "^0.4.6",
     "planck": "^1.5.1",
@@ -60,8 +54,6 @@
     "schema-dts": "^2.1.0",
     "sonner": "^2.0.8",
     "tailwind-merge": "^3.7.3",
-    "tailwindcss-animate": "^1.0.7",
-    "usehooks-ts": "^3.1.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -84,7 +76,6 @@
     "tailwindcss": "^4.3.5",
     "tw-animate-css": "^1.5.0",
     "typescript": "^7.1.2",
-    "vcard-creator": "^1.1.0",
-    "vitest": "^5.1.2"
+    "vcard-creator": "^1.1.0"
   }
 }
