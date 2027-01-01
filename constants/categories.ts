@@ -1,16 +1,17 @@
 import { kebabCase } from "es-toolkit";
+import type { Route } from "next";
+import { PATH } from "./path";
 
 export const TAG_LIST = {
   JAVASCRIPT: "javascript",
   TYPESCRIPT: "typescript",
-  ASYNC_JS: "async-js",
+  EXTENSION_GUIDE: "extension-guide",
+  EVENT_SDK: "event-sdk",
+  ALLRA_PERF: "allra-perf",
   AUTH_SSR: "auth-ssr",
-  KKOM_KKOM: "kkom-kkom",
-  GHEUPPAY: "gheuppay",
   REACT: "react",
   WEB: "web",
   NEXTJS: "nextjs",
-  FANDOMK: "fandomk",
   REINDEER_LETTER: "reindeer-letter",
   ME: "me",
 } as const;
@@ -30,25 +31,20 @@ type SeriesInfo = { name: string; description: string };
 
 /** 여러 편으로 이어지는 태그(연재물과 프로젝트)의 이름과 소개. */
 const SERIES_INFO: Partial<Record<Tag, SeriesInfo>> = {
-  [TAG_LIST.FANDOMK]: {
-    name: "Fandom-k",
+  [TAG_LIST.EXTENSION_GUIDE]: {
+    name: "판매자센터 가이드 확장 프로그램",
     description:
-      "아이돌 후원 서비스를 만들며 팀 프로젝트 세팅부터 무한 스크롤, 스켈레톤 UI까지 처음 부딪힌 것들을 정리했습니다.",
+      "사용자가 쇼핑몰 판매자센터에서 헤매지 않도록, 지금 할 일을 옆에서 하나씩 알려 주는 Chrome 확장 프로그램입니다. 심사를 기다리지 않고 안내를 고칠 수 있고, 누가 고쳐도 실수하기 어렵게 만들었습니다.",
   },
-  [TAG_LIST.GHEUPPAY]: {
-    name: "급페이",
+  [TAG_LIST.EVENT_SDK]: {
+    name: "이벤트 페이지 iframe SDK",
     description:
-      "카드 렌더링 최적화, MSW 기반 mock fetching, 개발 환경 분리까지 UX와 DX를 함께 끌어올린 기록입니다.",
+      "마케팅팀이 AI로 만든 이벤트 페이지를 개발자 없이 올라 선정산 서비스에 올립니다. 페이지가 망가져도 서비스는 멀쩡하도록 경계를 긋고, SDK와 점검 스크립트와 AI 스킬에 할 일을 나눴습니다.",
   },
-  [TAG_LIST.KKOM_KKOM]: {
-    name: "꼼꼼",
+  [TAG_LIST.ALLRA_PERF]: {
+    name: "올라 선정산 서비스 첫 화면 성능 개선",
     description:
-      "부트캠프 최종 프로젝트. 공통 컴포넌트 설계, 커스텀 오버레이 훅, 서버/클라이언트 호환 fetch까지 구조를 직접 설계했습니다.",
-  },
-  [TAG_LIST.ASYNC_JS]: {
-    name: "비동기 자바스크립트",
-    description:
-      "이벤트 루프부터 async/await까지, 자바스크립트 비동기를 개념 하나씩 짧게 정리한 시리즈입니다.",
+      "검색이나 광고로 처음 온 사용자는 느린 휴대폰 회선에서 첫 화면이 다 뜰 때까지 한참 기다려야 했습니다. 서버가 본문을 먼저 채우고 브라우저는 꼭 필요한 것부터 받게 해, 제휴 랜딩 페이지는 다섯 배 넘게, 홈은 두 배 가까이 빨라졌습니다.",
   },
   [TAG_LIST.AUTH_SSR]: {
     name: "인증 분기 SSR 기록",
@@ -58,7 +54,7 @@ const SERIES_INFO: Partial<Record<Tag, SeriesInfo>> = {
   [TAG_LIST.REINDEER_LETTER]: {
     name: "순록의 편지",
     description:
-      "연말에 나와 타인에게 예약 편지를 보내는 서비스를 만들며 남긴 기록입니다.",
+      "편지를 써 두면 정한 날짜에 전해 주는 서비스입니다. 연말 시즌에 출시해 실제 사용자를 받으며 운영했습니다.",
   },
 };
 
@@ -108,21 +104,21 @@ const CATEGORY_SECTIONS: CategorySection[] = [
   {
     id: "project",
     label: "Projects",
-    description: "직접 만든 것들 — 배경부터 마주친 문제와 회고까지",
-    // 2026년 사이드 작업과 2024년 학습기를 한 칸에 두면 평균값으로 읽힌다.
+    description: "직접 만든 서비스의 배경, 마주친 문제, 회고",
+    // 사이드 작업과 회사 프로젝트를 한 칸에 두면 성격이 섞여 읽힌다.
     splitInFilter: true,
     groups: [
       {
         id: "toyProject",
         label: "Toy Project",
-        description: "대외활동과 팀으로 만들어 실제 사용자에게 배포해 본 것들",
+        description: "팀으로 만들어 실제 사용자에게 배포해 본 프로젝트",
         tags: [TAG_LIST.REINDEER_LETTER],
         hasPage: true,
       },
       {
         id: "workProject",
         label: "Work Project",
-        description: "회사에서 맡아 진행한 프로젝트 기록",
+        description: "회사에서 맡은 프로젝트를 다룬 글",
         tags: [],
       },
     ],
@@ -130,38 +126,42 @@ const CATEGORY_SECTIONS: CategorySection[] = [
   {
     id: "series",
     label: "Series",
-    description: "하나의 주제를 여러 편에 걸쳐 기록한 글",
+    description: "하나의 주제를 여러 편으로 나눠 쓴 글",
     groups: [
       {
         id: "series",
         label: "Series",
-        description: "하나의 주제를 여러 편에 걸쳐 기록한 글",
-        tags: [TAG_LIST.ASYNC_JS, TAG_LIST.AUTH_SSR],
+        description: "하나의 주제를 여러 편으로 나눠 쓴 글",
+        tags: [
+          TAG_LIST.EXTENSION_GUIDE,
+          TAG_LIST.EVENT_SDK,
+          TAG_LIST.ALLRA_PERF,
+          TAG_LIST.AUTH_SSR,
+        ],
       },
     ],
   },
   {
     id: "dev",
     label: "Dev",
-    description: "프레임워크와 언어, 웹 전반에 대한 기록",
+    description: "프레임워크와 언어, 웹 전반을 다룬 글",
     groups: [
       {
         id: "framework",
         label: "Framework",
-        description: "React, Next.js 등 프레임워크의 동작 원리를 파고든 기록",
+        description: "React와 Next.js를 쓰며 부딪힌 문제를 푼 글",
         tags: [TAG_LIST.REACT, TAG_LIST.NEXTJS],
       },
       {
         id: "language",
         label: "Language",
-        description: "JavaScript와 TypeScript 그 자체에 대한 탐구",
+        description: "JavaScript와 TypeScript를 다룬 글",
         tags: [TAG_LIST.TYPESCRIPT, TAG_LIST.JAVASCRIPT],
       },
       {
         id: "webDev",
         label: "Web",
-        description:
-          "브라우저와 웹 표준, SEO처럼 특정 프레임워크에 묶이지 않는 글",
+        description: "브라우저, 웹 표준, SEO처럼 프레임워크와 상관없는 글",
         tags: [TAG_LIST.WEB],
       },
     ],
@@ -170,7 +170,7 @@ const CATEGORY_SECTIONS: CategorySection[] = [
     id: "me",
     label: "Me",
     description: "기술 밖에서 생각하고 겪은 것들",
-    // 개발 밖의 글은 성격(생각·후기·여행)으로 나눌 만큼 많지 않아 한 칸에 둔다.
+    // 개발 밖의 글은 성격(생각, 후기)으로 나눌 만큼 많지 않아 한 칸에 둔다.
     groups: [
       {
         id: "me",
@@ -240,6 +240,13 @@ export const SERIES_SLUGS: readonly Tag[] = getSection("series").groups.flatMap(
 
 export function isSeriesSlug(tag: string): boolean {
   return SERIES_SLUGS.includes(tag as Tag);
+}
+
+/** 연재 태그는 시리즈 페이지로, 나머지는 카테고리 목록으로 보낸다. */
+export function tagHref(tag: string): Route {
+  return isSeriesSlug(tag)
+    ? PATH.SERIES_DETAIL(tag)
+    : PATH.CATEGORY_DETAIL(tag);
 }
 
 const TAG_TO_GROUP_ID = new Map<string, CategoryGroupId>(
