@@ -14,8 +14,8 @@
     "dev": "node scripts/subset-font.mjs && next dev",
     "build": "node scripts/subset-font.mjs && node scripts/og-images.mjs && next build",
     "start": "pnpm dlx serve@latest out",
-    "lint": "biome check --write .",
-    "lint:check": "biome check .",
+    "lint": "biome check --write . && node scripts/check-content.mjs",
+    "lint:check": "biome check . && node scripts/check-content.mjs",
     "format": "biome format --write .",
     "format:check": "biome format .",
     "prepare": "husky"
