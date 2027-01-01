@@ -285,6 +285,25 @@
   }
 }
 
+/* 시리즈 목록을 부드럽게 펼친다. */
+@supports (interpolate-size: allow-keywords) {
+  @media (prefers-reduced-motion: no-preference) {
+    .series-nav {
+      interpolate-size: allow-keywords;
+    }
+    .series-nav::details-content {
+      block-size: 0;
+      overflow: clip;
+      transition:
+        block-size 220ms ease-out,
+        content-visibility 220ms allow-discrete;
+    }
+    .series-nav[open]::details-content {
+      block-size: auto;
+    }
+  }
+}
+
 /* 홈 머리의 3D 그림(components/seasonal/today-figure.tsx). */
 .figure {
   perspective: 600px;
