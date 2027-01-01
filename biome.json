@@ -1,11 +1,25 @@
 {
   "$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
-  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
   "files": {
     "ignoreUnknown": false,
     "includes": ["**", "!public", "!assets", "!out", "!.next", "!coverage"]
   },
   "overrides": [
+    {
+      "includes": ["hooks/use-table-of-contents.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedGlobals": "off"
+          }
+        }
+      }
+    },
     {
       "includes": ["*.css"],
       "formatter": {
@@ -54,11 +68,21 @@
         "noNegationElse": "off",
         "useImportType": "warn",
         "useConst": "warn",
-        "useTemplate": "warn"
+        "useTemplate": "warn",
+        "noRestrictedGlobals": {
+          "level": "error",
+          "options": {
+            "deniedGlobals": {
+              "IntersectionObserver": "@mantine/hooks의 useIntersection을 쓴다.",
+              "ResizeObserver": "@mantine/hooks의 useResizeObserver를 쓴다."
+            }
+          }
+        }
       },
       "suspicious": {
         "noExplicitAny": "warn",
-        "noArrayIndexKey": "warn"
+        "noArrayIndexKey": "warn",
+        "noReactForwardRef": "error"
       },
       "a11y": {
         "noAriaUnsupportedElements": "warn",
@@ -69,6 +93,9 @@
       },
       "security": {
         "noDangerouslySetInnerHtml": "warn"
+      },
+      "performance": {
+        "noImgElement": "error"
       },
       "nursery": {
         "useTailwindSortedClasses": "off"
@@ -115,6 +142,10 @@
   },
   "assist": {
     "enabled": true,
-    "actions": { "source": { "organizeImports": "on" } }
+    "actions": {
+      "source": {
+        "organizeImports": "on"
+      }
+    }
   }
 }
