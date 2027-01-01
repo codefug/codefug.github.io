@@ -1,37 +1,42 @@
 import Link from "next/link";
-import { resolveTagLabel } from "@/constants/categories";
+import { LinkPending } from "@/components/layout/link-pending";
 import { PATH } from "@/constants/path";
 import type { FrontMatter } from "@/types/post";
+import { PostLabel } from "../post-card/post-label";
+import { PostMeta } from "../post-card/post-meta";
+import { PostThumbnail } from "../post-card/post-thumbnail";
 import { SectionHeading } from "../ui/section-heading";
 
-/** 최신순은 아래 기술 칸이 맡으므로 여기는 직접 고른 글만, 썸네일 없이 글자로 보인다. */
+/** 직접 고른 글을 홈에서 가장 큰 그림으로 보인다. 누르면 그림이 글 머리로 이어진다. */
 export function FeaturedPosts({ posts }: { posts: FrontMatter[] }) {
   if (posts.length === 0) return null;
 
   return (
-    <section className="mb-14">
-      <SectionHeading className="mb-2">대표 글</SectionHeading>
-      <ul className="divide-y divide-border">
+    <section className="mb-20">
+      <SectionHeading className="mb-6">대표 글</SectionHeading>
+      <ul className="grid gap-x-6 gap-y-12 md:grid-cols-2">
         {posts.map((post) => (
           <li key={post.id}>
             <Link
-              href={`${PATH.POSTS}/${post.id}`}
-              className="group flex flex-col gap-1 py-5 md:flex-row md:items-baseline md:gap-8"
+              href={PATH.POST_DETAIL(post.id)}
+              className="group press flex flex-col"
             >
-              <span className="shrink-0 text-muted-foreground text-xs md:w-36">
-                {resolveTagLabel(post.categories[0])}
-              </span>
-              <span className="flex-1">
-                <span className="block font-semibold text-lg leading-snug transition-colors group-hover:text-primary">
-                  {post.title}
-                </span>
-                <span className="mt-1 line-clamp-2 block text-muted-foreground text-sm leading-relaxed">
-                  {post.excerpt}
-                </span>
-              </span>
-              <time className="hidden shrink-0 text-muted-foreground/70 text-xs tabular-nums md:block">
-                {post.date}
-              </time>
+              <LinkPending />
+              <div className="mb-5 aspect-8/5 overflow-hidden rounded-3xl">
+                <PostThumbnail post={post} isPriority />
+              </div>
+              <PostLabel post={post} />
+              <h3 className="mt-2 font-bold text-xl leading-snug tracking-tight transition-colors group-hover:text-primary md:text-2xl">
+                {post.title}
+              </h3>
+              <p className="mt-2 line-clamp-3 text-muted-foreground leading-relaxed">
+                {post.excerpt}
+              </p>
+              <PostMeta
+                date={post.date}
+                readingTime={post.readingTime}
+                className="mt-3"
+              />
             </Link>
           </li>
         ))}
