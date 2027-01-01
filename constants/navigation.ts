@@ -16,7 +16,7 @@ type NavigationBase = {
 };
 
 export type NavigationLink = {
-  key: "resume" | "career";
+  key: "resume";
   label: string;
   description: string;
   href: string;
@@ -61,20 +61,14 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
   },
   {
     label: "Career",
-    description: "이력서와 경력기술서",
-    ariaLabel: "이력서와 경력기술서 메뉴 열기",
+    description: "이력서",
+    ariaLabel: "이력서 메뉴 열기",
     links: [
       {
         key: "resume",
         label: "Resume",
         description: "경력과 성과를 한 장으로",
         href: PATH.RESUME,
-      },
-      {
-        key: "career",
-        label: "Career Description",
-        description: "프로젝트마다 문제와 판단, 결과까지",
-        href: PATH.CAREER,
       },
     ],
     target: "_self",
