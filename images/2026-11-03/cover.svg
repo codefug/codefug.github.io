@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" fill="none">
+  <!-- 첫 방문 휴대폰은 화면에 필요한 js만 받고, 무거운 pdf 뷰어 청크는 떼어 서명할 때만 받는다 -->
+  <ellipse cx="200" cy="226" rx="170" ry="8" fill="#4f46e5" fill-opacity="0.12"/>
+  <!-- 휴대폰 -->
+  <rect x="52" y="52" width="100" height="164" rx="16" fill="#fff" stroke="#1e1b4b" stroke-width="3"/>
+  <rect x="86" y="60" width="32" height="6" rx="3" fill="#c7d2fe"/>
+  <rect x="64" y="78" width="76" height="40" rx="6" fill="#e0e7ff"/>
+  <rect x="64" y="128" width="58" height="8" rx="3" fill="#a5b4fc"/>
+  <rect x="64" y="144" width="76" height="6" rx="3" fill="#e5e7eb"/>
+  <rect x="64" y="156" width="66" height="6" rx="3" fill="#e5e7eb"/>
+  <rect x="64" y="180" width="76" height="20" rx="6" fill="#4f46e5"/>
+  <!-- 받는 청크 -->
+  <rect x="196" y="72" width="70" height="40" rx="8" fill="#4f46e5" stroke="#1e1b4b" stroke-width="3"/>
+  <text x="231" y="97" text-anchor="middle" font-family="ui-monospace, monospace" font-size="15" font-weight="700" fill="#fff">js</text>
+  <path d="M190 92H166" stroke="#4f46e5" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M174 85l-8 7 8 7" stroke="#4f46e5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- 떼어 낸 청크 -->
+  <path d="M182 136H366" stroke="#c7d2fe" stroke-width="2" stroke-dasharray="6 6"/>
+  <rect x="212" y="152" width="96" height="58" rx="10" fill="#eef2ff" stroke="#818cf8" stroke-width="3" stroke-dasharray="8 6"/>
+  <text x="260" y="187" text-anchor="middle" font-family="ui-monospace, monospace" font-size="16" font-weight="700" fill="#6366f1">pdf</text>
+  <!-- 서명할 때만 -->
+  <rect x="324" y="150" width="44" height="58" rx="6" fill="#fff" stroke="#1e1b4b" stroke-width="3"/>
+  <rect x="332" y="162" width="28" height="5" rx="2.5" fill="#e5e7eb"/>
+  <rect x="332" y="173" width="22" height="5" rx="2.5" fill="#e5e7eb"/>
+  <path d="M332 196c6-8 10 4 16-2s6-6 12 0" stroke="#4f46e5" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M310 181H322" stroke="#818cf8" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 4"/>
+</svg>

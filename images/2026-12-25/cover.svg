@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" fill="none">
+  <!-- SDK 상자에 네 블록만 남기고, 나머지 블록은 점검 목록으로 옮긴다 -->
+  <ellipse cx="200" cy="228" rx="178" ry="8" fill="#4f46e5" fill-opacity="0.12"/>
+  <!-- SDK 상자 -->
+  <rect x="26" y="76" width="140" height="142" rx="10" fill="#e0e7ff" stroke="#1e1b4b" stroke-width="3"/>
+  <rect x="26" y="56" width="66" height="26" rx="7" fill="#4f46e5" stroke="#1e1b4b" stroke-width="3"/>
+  <text x="42" y="74" font-family="ui-monospace, monospace" font-size="14" font-weight="700" fill="#fff">sdk</text>
+  <rect x="40" y="158" width="52" height="46" rx="6" fill="#4f46e5" stroke="#1e1b4b" stroke-width="2.5"/>
+  <rect x="100" y="158" width="52" height="46" rx="6" fill="#4f46e5" stroke="#1e1b4b" stroke-width="2.5"/>
+  <rect x="40" y="104" width="52" height="46" rx="6" fill="#4f46e5" stroke="#1e1b4b" stroke-width="2.5"/>
+  <rect x="100" y="104" width="52" height="46" rx="6" fill="#4f46e5" stroke="#1e1b4b" stroke-width="2.5"/>
+  <path d="M66 116v22M60 122l6-6 6 6M60 132l6 6 6-6" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M116 120h20M116 128h20M116 136h12" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M56 174h20v16H56zM56 180h20" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M118 190l16-16M124 174h10v10" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- 옮겨 가는 블록 -->
+  <rect x="178" y="92" width="34" height="30" rx="5" fill="#fff" stroke="#818cf8" stroke-width="2.5" stroke-dasharray="5 4"/>
+  <path d="M182 146h44" stroke="#4f46e5" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 6"/>
+  <path d="M222 138l9 8-9 8" stroke="#4f46e5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- 점검 목록 -->
+  <rect x="246" y="60" width="126" height="158" rx="9" fill="#fff" stroke="#1e1b4b" stroke-width="3"/>
+  <rect x="282" y="50" width="54" height="20" rx="6" fill="#a5b4fc" stroke="#1e1b4b" stroke-width="3"/>
+  <rect x="260" y="86" width="20" height="20" rx="5" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+  <path d="M265 96l4 4 7-8" stroke="#4f46e5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="290" y="92" width="66" height="8" rx="3" fill="#d1d5db"/>
+  <rect x="260" y="118" width="20" height="20" rx="5" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+  <path d="M265 128l4 4 7-8" stroke="#4f46e5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="290" y="124" width="52" height="8" rx="3" fill="#d1d5db"/>
+  <rect x="260" y="150" width="20" height="20" rx="5" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+  <path d="M265 160l4 4 7-8" stroke="#4f46e5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="290" y="156" width="66" height="8" rx="3" fill="#d1d5db"/>
+  <rect x="260" y="182" width="20" height="20" rx="5" fill="#fff" stroke="#a5b4fc" stroke-width="2" stroke-dasharray="4 3"/>
+  <rect x="290" y="188" width="44" height="8" rx="3" fill="#e5e7eb"/>
+</svg>

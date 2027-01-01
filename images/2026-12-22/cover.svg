@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" fill="none">
+  <!-- 따로 만든 HTML 파일이 올라 서비스 안 iframe에 들어가 자기 높이를 알려 주고, iframe이 그 길이만큼 늘어난다 -->
+  <ellipse cx="200" cy="226" rx="176" ry="8" fill="#4f46e5" fill-opacity="0.12"/>
+  <!-- HTML 파일 -->
+  <path d="M24 92h58l16 16v74a6 6 0 0 1-6 6H24a6 6 0 0 1-6-6V98a6 6 0 0 1 6-6z" fill="#fff" stroke="#1e1b4b" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M82 92v16h16" stroke="#1e1b4b" stroke-width="3" stroke-linejoin="round"/>
+  <text x="30" y="128" font-family="ui-monospace, monospace" font-size="16" font-weight="700" fill="#4f46e5">&lt;/&gt;</text>
+  <rect x="30" y="140" width="56" height="7" rx="3" fill="#e5e7eb"/>
+  <rect x="30" y="153" width="44" height="7" rx="3" fill="#e5e7eb"/>
+  <rect x="30" y="166" width="30" height="14" rx="4" fill="#e0e7ff" stroke="#1e1b4b" stroke-width="2"/>
+  <text x="37" y="177" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#4f46e5">v1</text>
+  <!-- 파일이 iframe으로 -->
+  <path d="M104 140h26" stroke="#4f46e5" stroke-width="2.5" stroke-dasharray="5 5" stroke-linecap="round"/>
+  <path d="M125 133l7 7-7 7" stroke="#4f46e5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- 올라 서비스 페이지 -->
+  <rect x="140" y="50" width="160" height="164" rx="10" fill="#fff" stroke="#1e1b4b" stroke-width="3"/>
+  <path d="M150 50h140a10 10 0 0 1 10 10v16H140V60a10 10 0 0 1 10-10z" fill="#e0e7ff" stroke="#1e1b4b" stroke-width="3"/>
+  <rect x="152" y="59" width="34" height="8" rx="3" fill="#818cf8"/>
+  <rect x="254" y="59" width="34" height="8" rx="3" fill="#c7d2fe"/>
+  <!-- 게시글 제목 -->
+  <rect x="154" y="86" width="84" height="8" rx="3" fill="#d1d5db"/>
+  <!-- iframe: 콘텐츠 길이만큼 늘어난 영역 -->
+  <rect x="154" y="102" width="132" height="100" rx="6" fill="#eef2ff" stroke="#6366f1" stroke-width="2" stroke-dasharray="6 4"/>
+  <rect x="164" y="112" width="70" height="9" rx="3" fill="#a5b4fc"/>
+  <rect x="164" y="128" width="108" height="7" rx="3" fill="#c7d2fe"/>
+  <rect x="164" y="140" width="92" height="7" rx="3" fill="#c7d2fe"/>
+  <rect x="164" y="154" width="108" height="22" rx="5" fill="#fff" stroke="#818cf8" stroke-width="2"/>
+  <rect x="172" y="162" width="52" height="6" rx="3" fill="#e5e7eb"/>
+  <rect x="164" y="182" width="54" height="13" rx="5" fill="#4f46e5"/>
+  <rect x="174" y="186" width="34" height="5" rx="2.5" fill="#fff"/>
+  <!-- 높이 자 -->
+  <path d="M322 102v100" stroke="#1e1b4b" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M314 102h16M314 202h16" stroke="#1e1b4b" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M315 111l7-8 7 8M315 193l7 8 7-8" stroke="#4f46e5" stroke-width="2.5" stroke-linecap="round"/>
+  <rect x="334" y="142" width="40" height="20" rx="6" fill="#4f46e5"/>
+  <text x="345" y="156" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#fff">px</text>
+</svg>

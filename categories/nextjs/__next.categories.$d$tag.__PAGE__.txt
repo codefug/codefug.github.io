@@ -1,0 +1,35 @@
+2:"$Sreact.fragment"
+3:"https://codefug.github.io/_next/static/chunks/26m4k38bu9by6.js"
+4:"https://codefug.github.io/_next/static/chunks/1tq12bvk_37re.js"
+5:"https://codefug.github.io/_next/static/chunks/1twv3402fmi_5.js"
+6:"https://codefug.github.io/_next/static/chunks/2k_gzxtfafhx8.js"
+7:"https://codefug.github.io/_next/static/chunks/2l8c052rohrwt.js"
+8:"https://codefug.github.io/_next/static/chunks/3c3g2j21nf9gt.js"
+9:"https://codefug.github.io/_next/static/chunks/1cd5q59ugoxa4.js"
+a:I[678681,["$3","$4","$5","$6","$7","$8","$9"],"default"]
+b:I[142076,["$3","$4","$5","$6","$7","$8","$9"],"default"]
+12:"$Sreact.view_transition"
+13:"https://codefug.github.io/_next/static/chunks/31qqipftzegqo.js"
+14:I[349556,["$3","$4","$5","$6","$7","$8","$9","$13"],"CategoryPosts"]
+15:I[926908,["$3","$4","$5","$6","$7","$8","$9"],"OutletBoundary"]
+16:"$Sreact.suspense"
+19:"ViewportBoundary"
+1a:I[926908,["$3","$4","$5","$6","$7","$8","$9"],"$19"]
+1b:"MetadataBoundary"
+1c:I[926908,["$3","$4","$5","$6","$7","$8","$9"],"$1b"]
+1d:I[316493,["$3","$4","$5","$6","$7","$8","$9"],"IconMark"]
+d:X
+d:C
+e:X
+11:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","$12",null,{"enter":"page-enter","exit":"page-exit","default":"none","children":["$","$L14",null,{"scope":"category-nextjs","label":"Next.js","posts":[{"title":"지연 로드로 정말 빨라지는 코드만 골라내기","excerpt":"안 쓰는 코드는 나중에 받게 하라고들 합니다. 그런데 사용자가 결국 받는 양까지 더해 보니, 오히려 더 많이 받게 되는 것도 있었습니다.","date":"2026-11-03","categories":["allra-perf","nextjs","web"],"header":{"teaser":"/images/logos/Nextjs.png"},"id":"2026-11-03","readingTime":6,"cover":"/images/2026-11-03/cover.svg","seriesOrder":{"index":3,"total":3}},{"title":"먼저 받을 것을 다시 정해 첫 화면을 다섯 배 빠르게 만들기","excerpt":"폰트 preload는 흔히 권하는 최적화인데, 재 보니 첫 화면을 오히려 늦추고 있었습니다. 먼저 받을 것을 다시 정하자 가장 느리던 페이지가 다섯 배 빨라졌습니다.","date":"2026-10-13","categories":["allra-perf","nextjs","web"],"header":{"teaser":"/images/logos/Nextjs.png"},"featured":true,"id":"2026-10-13","readingTime":6,"cover":"/images/2026-10-13/cover.svg","seriesOrder":{"index":2,"total":3}},{"title":"크롤러가 빈 화면 대신 본문을 읽게 하기","excerpt":"서버 컴포넌트로 만든 페이지인데 크롤러에게는 스켈레톤뿐이었습니다. 서버가 인증 API를 기다리지 않고 본문부터 그리게 해, 크롤러가 읽는 본문이 여섯 배로 늘고 첫 화면도 빨라졌습니다.","date":"2026-09-22","categories":["allra-perf","nextjs","web"],"header":{"teaser":"/images/logos/Nextjs.png"},"id":"2026-09-22","readingTime":6,"cover":"/images/2026-09-22/cover.svg","seriesOrder":{"index":1,"total":3}},{"title":"조회를 Server Action에서 Route Handler로 옮긴 이유","excerpt":"컴포넌트를 잘 나눠도 Server Action으로 부른 조회는 한 줄로 서서 서로를 기다립니다. 그 줄이 어디까지 하나인지 직접 확인하고 API 계층을 옮겼습니다.","date":"2026-01-29","categories":["nextjs"],"header":{"teaser":"/images/logos/Nextjs.png"},"id":"2026-01-29","readingTime":5,"cover":"/images/2026-01-29/cover.svg"},{"title":"틀려도 티가 나지 않는 구조화 데이터를 코드로 지키기","excerpt":"구조화 데이터는 속성 이름을 잘못 적어도, 화면과 다른 값을 적어도 오류가 나지 않습니다. 화면과 같은 값만 나가고, 틀리면 배포 전에 드러나게 만들었습니다.","date":"2025-12-18","categories":["nextjs","web","typescript"],"id":"2025-12-18","readingTime":6,"cover":"/images/2025-12-18/cover.svg"}]}]}],[["$","script","script-0",{"src":"https://codefug.github.io/_next/static/chunks/31qqipftzegqo.js","async":true}]],["$","$L15",null,{"children":["$","$16",null,{"name":"Next.MetadataOutlet","children":"$@17"}]}]]}],"p":"$@18","v":null,"s":"$e"}}]]
+f:[["children",{"s":{"n":"tag","t":"d","k":"nextjs","s":[]},"h":131168,"d":{"r":["$","$2","c",{"children":[null,["$","$La",null,{"parallelRouterKey":"children","template":["$","$Lb",null,{}]}]]}],"p":"$@10","v":"$d","s":"$e"},"c":"$Q11"}]]
+1:[["children",{"s":"categories","h":262208,"d":{"r":["$","$2","c",{"children":[null,["$","$La",null,{"parallelRouterKey":"children","template":["$","$Lb",null,{}]}]]}],"p":"$@c","v":"$d","s":"$e"},"c":"$Qf"}]]
+0:{"t":{"t":{"s":"","h":262160,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L1a",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$16",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Next.js 글"}],["$","meta","1",{"name":"description","content":"Next.js 카테고리의 글 목록입니다."}],["$","meta","2",{"name":"author","content":"이승현"}],["$","link","3",{"rel":"manifest","href":"/manifest.webmanifest"}],["$","meta","4",{"name":"keywords","content":"개발,프로그래밍,React,Next.js,JavaScript,TypeScript,블로그"}],["$","meta","5",{"name":"creator","content":"이승현"}],["$","meta","6",{"name":"publisher","content":"이승현"}],["$","link","7",{"rel":"canonical","href":"https://codefug.github.io/categories/nextjs/"}],["$","meta","8",{"property":"og:title","content":"이승현 블로그"}],["$","meta","9",{"property":"og:description","content":"진짜 문제를 찾아, 다시 일어나지 않게 만드는 개발자 이승현의 블로그입니다. 일하며 풀어 낸 문제와 개발 밖에서 겪은 일을 적습니다."}],["$","meta","10",{"property":"og:url","content":"https://codefug.github.io/"}],["$","meta","11",{"property":"og:image","content":"https://codefug.github.io/opengraph-image.png?opengraph-image.0t_lr0j_ki8aj.png"}],["$","meta","12",{"property":"og:image:type","content":"image/png"}],["$","meta","13",{"property":"og:image:width","content":"1200"}],["$","meta","14",{"property":"og:image:height","content":"630"}],["$","meta","15",{"property":"og:type","content":"website"}],["$","meta","16",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","17",{"name":"twitter:title","content":"이승현 블로그"}],["$","meta","18",{"name":"twitter:description","content":"진짜 문제를 찾아, 다시 일어나지 않게 만드는 개발자 이승현의 블로그입니다. 일하며 풀어 낸 문제와 개발 밖에서 겪은 일을 적습니다."}],["$","meta","19",{"name":"twitter:image","content":"https://codefug.github.io/twitter-image.png?twitter-image.0t_lr0j_ki8aj.png"}],["$","meta","20",{"name":"twitter:image:type","content":"image/png"}],["$","meta","21",{"name":"twitter:image:width","content":"1200"}],["$","meta","22",{"name":"twitter:image:height","content":"630"}],["$","link","23",{"rel":"icon","href":"/icon.ico?icon.40goyvqc56jd2.ico","sizes":"48x48","type":"image/x-icon"}],["$","link","24",{"rel":"apple-touch-icon","href":"/apple-icon.png?apple-icon.1li52rj_08gp9.png","sizes":"180x180","type":"image/png"}],["$","$L1d","25",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1e","v":null,"s":"$e"}},"u":"$@1f","b":"vTLs_C8BAn6tVN9quVU9z"}
+17:null
+1f:true
+e:300
+e:C
+10:"$undefined"
+c:"$undefined"
+1e:"$undefined"
+18:"$undefined"

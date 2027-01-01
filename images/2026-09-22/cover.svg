@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" fill="none">
+  <!-- 쿠키 없이 온 크롤러에게 스켈레톤 대신 본문이 담긴 HTML을 먼저 준다 -->
+  <ellipse cx="200" cy="226" rx="170" ry="8" fill="#4f46e5" fill-opacity="0.12"/>
+  <!-- 작업 전: 스켈레톤 문서 -->
+  <rect x="44" y="64" width="112" height="146" rx="12" fill="#fff" stroke="#1e1b4b" stroke-width="3"/>
+  <rect x="58" y="80" width="84" height="12" rx="4" fill="#e5e7eb"/>
+  <rect x="58" y="102" width="84" height="40" rx="6" fill="#e5e7eb"/>
+  <rect x="58" y="152" width="70" height="8" rx="4" fill="#e5e7eb"/>
+  <rect x="58" y="168" width="84" height="8" rx="4" fill="#e5e7eb"/>
+  <rect x="58" y="184" width="56" height="8" rx="4" fill="#e5e7eb"/>
+  <!-- 화살표 -->
+  <path d="M170 137H220" stroke="#4f46e5" stroke-width="3" stroke-linecap="round"/>
+  <path d="M211 128l9 9-9 9" stroke="#4f46e5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- 작업 후: 본문 문서 -->
+  <rect x="234" y="64" width="112" height="146" rx="12" fill="#fff" stroke="#1e1b4b" stroke-width="3"/>
+  <text x="290" y="90" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#4f46e5">html</text>
+  <rect x="248" y="102" width="84" height="10" rx="4" fill="#4f46e5"/>
+  <rect x="248" y="120" width="84" height="6" rx="3" fill="#a5b4fc"/>
+  <rect x="248" y="132" width="76" height="6" rx="3" fill="#a5b4fc"/>
+  <rect x="248" y="144" width="80" height="6" rx="3" fill="#a5b4fc"/>
+  <rect x="248" y="162" width="60" height="6" rx="3" fill="#c7d2fe"/>
+  <rect x="248" y="174" width="72" height="6" rx="3" fill="#c7d2fe"/>
+  <!-- 돋보기 -->
+  <circle cx="318" cy="178" r="26" fill="#eef2ff" fill-opacity="0.6" stroke="#1e1b4b" stroke-width="3"/>
+  <path d="M337 197l20 20" stroke="#1e1b4b" stroke-width="5" stroke-linecap="round"/>
+</svg>

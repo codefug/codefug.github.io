@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+    <channel>
+        <title>이승현 블로그</title>
+        <link>https://codefug.github.io/</link>
+        <description>진짜 문제를 찾아, 다시 일어나지 않게 만드는 개발자 이승현의 블로그입니다. 일하며 풀어 낸 문제와 개발 밖에서 겪은 일을 적습니다.</description>
+        <lastBuildDate>Fri, 01 Jan 2027 09:41:01 GMT</lastBuildDate>
+        <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
+        <language>ko</language>
+        <atom:link href="https://codefug.github.io/rss.xml" rel="self" type="application/rss+xml"/>
+        <item>
+            <title><![CDATA[개발을 몰라도 이벤트 페이지를 만들 수 있는 AI 스킬]]></title>
+            <link>https://codefug.github.io/posts/2026-12-26/</link>
+            <guid isPermaLink="false">https://codefug.github.io/posts/2026-12-26/</guid>
+            <pubDate>Sat, 26 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[지침을 아무리 자세히 적어도 AI는 규칙을 하나씩 빠뜨립니다. 꼭 지켜야 하는 규칙은 코드로 검사하고, AI는 기획한 사람만 아는 것을 묻게 했습니다.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[AI가 만든 이벤트 페이지의 실수를 올리기 전에 막기]]></title>
+            <link>https://codefug.github.io/posts/2026-12-25/</link>
+            <guid isPermaLink="false">https://codefug.github.io/posts/2026-12-25/</guid>
+            <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[AI가 만든 페이지는 서비스에 넣으면 깨질 때가 있습니다. 모든 이벤트가 함께 쓰는 SDK에 예외를 더하는 대신, 파일을 올리기 전에 찾아서 고치게 했습니다.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[올라 선정산 서비스와 이벤트 페이지를 잇는 iframe 브릿지 설계]]></title>
+            <link>https://codefug.github.io/posts/2026-12-22/</link>
+            <guid isPermaLink="false">https://codefug.github.io/posts/2026-12-22/</guid>
+            <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[iframe을 그냥 띄우면 스크롤이 두 개 생기고, 제목이 헤더 뒤로 숨습니다. 서로를 모르는 두 문서가 한 페이지처럼 움직이도록 브릿지를 설계했습니다.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[AI로 만든 이벤트 페이지를 올라 선정산 서비스에 올리는 구조]]></title>
+            <link>https://codefug.github.io/posts/2026-12-21/</link>
+            <guid isPermaLink="false">https://codefug.github.io/posts/2026-12-21/</guid>
+            <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[마케팅팀이 AI로 만든 페이지를 올리려면 개발자가 다시 코드로 만들어 줄 때까지 기다려야 했습니다. 개발자가 읽어 보지 않은 페이지가 망가져도 서비스는 멀쩡한 구조를 만들었습니다.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[누가 고쳐도 실수하기 어려운 가이드 편집 화면]]></title>
+            <link>https://codefug.github.io/posts/2026-12-20/</link>
+            <guid isPermaLink="false">https://codefug.github.io/posts/2026-12-20/</guid>
+            <pubDate>Sun, 20 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[가이드 데이터의 쉼표 하나만 틀려도 사용자가 오류 화면을 볼 수 있었습니다. 고치는 일은 AI에게 맡기고, 사람은 바뀐 것만 확인하고, 잘못된 값은 저장할 수 없게 만들었습니다.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[심사를 기다리지 않는 확장 프로그램]]></title>
+            <link>https://codefug.github.io/posts/2026-12-18/</link>
+            <guid isPermaLink="false">https://codefug.github.io/posts/2026-12-18/</guid>
+            <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[확장 프로그램은 문구 하나만 고쳐도 스토어 심사를 다시 받아야 합니다. 자주 바뀌는 것만 서버로 옮겨, 심사 없이 바로 고칠 수 있게 했습니다.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[지연 로드로 정말 빨라지는 코드만 골라내기]]></title>
+            <link>https://codefug.github.io/posts/2026-11-03/</link>
+            <guid isPermaLink="false">https://codefug.github.io/posts/2026-11-03/</guid>
+            <pubDate>Tue, 03 Nov 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[안 쓰는 코드는 나중에 받게 하라고들 합니다. 그런데 사용자가 결국 받는 양까지 더해 보니, 오히려 더 많이 받게 되는 것도 있었습니다.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[먼저 받을 것을 다시 정해 첫 화면을 다섯 배 빠르게 만들기]]></title>
+            <link>https://codefug.github.io/posts/2026-10-13/</link>
+            <guid isPermaLink="false">https://codefug.github.io/posts/2026-10-13/</guid>
+            <pubDate>Tue, 13 Oct 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[폰트 preload는 흔히 권하는 최적화인데, 재 보니 첫 화면을 오히려 늦추고 있었습니다. 먼저 받을 것을 다시 정하자 가장 느리던 페이지가 다섯 배 빨라졌습니다.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[크롤러가 빈 화면 대신 본문을 읽게 하기]]></title>
+            <link>https://codefug.github.io/posts/2026-09-22/</link>
+            <guid isPermaLink="false">https://codefug.github.io/posts/2026-09-22/</guid>
+            <pubDate>Tue, 22 Sep 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[서버 컴포넌트로 만든 페이지인데 크롤러에게는 스켈레톤뿐이었습니다. 서버가 인증 API를 기다리지 않고 본문부터 그리게 해, 크롤러가 읽는 본문이 여섯 배로 늘고 첫 화면도 빨라졌습니다.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[조회를 Server Action에서 Route Handler로 옮긴 이유]]></title>
+            <link>https://codefug.github.io/posts/2026-01-29/</link>
+            <guid isPermaLink="false">https://codefug.github.io/posts/2026-01-29/</guid>
+            <pubDate>Thu, 29 Jan 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[컴포넌트를 잘 나눠도 Server Action으로 부른 조회는 한 줄로 서서 서로를 기다립니다. 그 줄이 어디까지 하나인지 직접 확인하고 API 계층을 옮겼습니다.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[틀려도 티가 나지 않는 구조화 데이터를 코드로 지키기]]></title>
+            <link>https://codefug.github.io/posts/2025-12-18/</link>
+            <guid isPermaLink="false">https://codefug.github.io/posts/2025-12-18/</guid>
+            <pubDate>Thu, 18 Dec 2025 00:00:00 GMT</pubDate>
+            <description><![CDATA[구조화 데이터는 속성 이름을 잘못 적어도, 화면과 다른 값을 적어도 오류가 나지 않습니다. 화면과 같은 값만 나가고, 틀리면 배포 전에 드러나게 만들었습니다.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[순록의 편지 - 연말에 예약 편지를 보내는 서비스를 만들며]]></title>
+            <link>https://codefug.github.io/posts/2024-12-25-project/</link>
+            <guid isPermaLink="false">https://codefug.github.io/posts/2024-12-25-project/</guid>
+            <pubDate>Wed, 25 Dec 2024 00:00:00 GMT</pubDate>
+            <description><![CDATA[편지를 써 두면 정한 날짜에 전해 주는 서비스입니다. 크리스마스에 몰린 사용자가 편지를 쓸 수 없다는 제보를 받고, 기능을 고치는 대신 들어오는 길을 바꿨습니다.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[백지부터 개발자까지]]></title>
+            <link>https://codefug.github.io/posts/2023-12-01-resolution/</link>
+            <guid isPermaLink="false">https://codefug.github.io/posts/2023-12-01-resolution/</guid>
+            <pubDate>Fri, 01 Dec 2023 00:00:00 GMT</pubDate>
+            <description><![CDATA[나는 왜 개발자를 선택했는가]]></description>
+        </item>
+    </channel>
+</rss>

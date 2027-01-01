@@ -1,0 +1,5 @@
+:HL["https://codefug.github.io/_next/static/chunks/0_d9cf4ysanu1.css","style"]
+:HC["https://codefug.github.io",""]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"resume","h":64,"c":"$Q2"}]]
+0:{"b":"vTLs_C8BAn6tVN9quVU9z","t":{"t":{"s":"","h":16,"c":"$Q1"}}}

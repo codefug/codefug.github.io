@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" fill="none">
+  <!-- 왼쪽 JSON에서 바뀐 줄만 확인하고, 오른쪽 미리보기는 사용자 화면과 같은 코드로 그린다 -->
+  <ellipse cx="200" cy="224" rx="176" ry="8" fill="#4f46e5" fill-opacity="0.12"/>
+  <!-- 어드민 창 -->
+  <rect x="24" y="50" width="352" height="164" rx="10" fill="#fff" stroke="#1e1b4b" stroke-width="3"/>
+  <path d="M34 50h332a10 10 0 0 1 10 10v16H24V60a10 10 0 0 1 10-10z" fill="#e0e7ff" stroke="#1e1b4b" stroke-width="3"/>
+  <circle cx="40" cy="63" r="3.5" fill="#818cf8"/><circle cx="52" cy="63" r="3.5" fill="#a5b4fc"/><circle cx="64" cy="63" r="3.5" fill="#c7d2fe"/>
+  <!-- JSON 편집기: 고친 줄만 바뀌었다 -->
+  <rect x="38" y="88" width="202" height="112" rx="6" fill="#fff" stroke="#1e1b4b" stroke-width="2"/>
+  <text x="48" y="104" font-family="ui-monospace, monospace" font-weight="700" font-size="11" fill="#1e1b4b">{</text>
+  <rect x="62" y="110" width="40" height="5" rx="2.5" fill="#a5b4fc"/><rect x="108" y="110" width="66" height="5" rx="2.5" fill="#d1d5db"/>
+  <rect x="39" y="122" width="200" height="17" fill="#e5e7eb"/>
+  <text x="46" y="135" font-family="ui-monospace, monospace" font-weight="700" font-size="12" fill="#1e1b4b">-</text>
+  <rect x="62" y="128" width="34" height="5" rx="2.5" fill="#818cf8"/><rect x="102" y="128" width="104" height="5" rx="2.5" fill="#818cf8"/>
+  <rect x="39" y="139" width="200" height="17" fill="#c7d2fe"/>
+  <text x="46" y="152" font-family="ui-monospace, monospace" font-weight="700" font-size="12" fill="#4f46e5">+</text>
+  <rect x="62" y="145" width="34" height="5" rx="2.5" fill="#4f46e5"/><rect x="102" y="145" width="72" height="5" rx="2.5" fill="#4f46e5"/>
+  <rect x="62" y="163" width="40" height="5" rx="2.5" fill="#a5b4fc"/><rect x="108" y="163" width="88" height="5" rx="2.5" fill="#d1d5db"/>
+  <rect x="62" y="175" width="40" height="5" rx="2.5" fill="#a5b4fc"/><rect x="108" y="175" width="52" height="5" rx="2.5" fill="#d1d5db"/>
+  <text x="48" y="194" font-family="ui-monospace, monospace" font-weight="700" font-size="11" fill="#1e1b4b">}</text>
+  <!-- 미리보기로 이어지는 흐름 -->
+  <path d="M246 128h14" stroke="#6366f1" stroke-width="2.5" stroke-dasharray="4 4" stroke-linecap="round"/>
+  <path d="M258 123l6 5-6 5" stroke="#6366f1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- 사용자 화면과 같은 미리보기 -->
+  <rect x="270" y="86" width="92" height="114" rx="8" fill="#eef2ff" stroke="#1e1b4b" stroke-width="2.5"/>
+  <rect x="280" y="96" width="20" height="4" rx="2" fill="#4f46e5"/><rect x="304" y="96" width="20" height="4" rx="2" fill="#c7d2fe"/><rect x="328" y="96" width="20" height="4" rx="2" fill="#c7d2fe"/>
+  <rect x="280" y="110" width="58" height="7" rx="3" fill="#1e1b4b"/>
+  <rect x="280" y="123" width="70" height="4" rx="2" fill="#a5b4fc"/>
+  <rect x="280" y="131" width="62" height="4" rx="2" fill="#a5b4fc"/>
+  <rect x="280" y="143" width="72" height="22" rx="4" fill="#fff" stroke="#c7d2fe" stroke-width="2"/>
+  <rect x="286" y="150" width="28" height="3.5" rx="1.75" fill="#d1d5db"/><rect x="286" y="157" width="40" height="3.5" rx="1.75" fill="#818cf8"/>
+  <rect x="280" y="173" width="72" height="16" rx="5" fill="#4f46e5"/>
+  <rect x="300" y="179" width="32" height="4" rx="2" fill="#fff"/>
+  <!-- 통과 표시 -->
+  <circle cx="352" cy="200" r="15" fill="#4f46e5" stroke="#1e1b4b" stroke-width="2.5"/>
+  <path d="M345 200l5 5 9-10" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
