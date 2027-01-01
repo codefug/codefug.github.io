@@ -1,79 +1,45 @@
-import {
-  getGroup,
-  getGroupIdByTag,
-  getSectionIdByTag,
-  getSeriesInfo,
-} from "@/constants/categories";
+import Image from "next/image";
+import { ViewTransition } from "react";
 import { cn } from "@/lib/utils";
 import type { FrontMatter } from "@/types/post";
 
-const pad = (n: number) => String(n).padStart(2, "0");
+/** 사진은 자리를 꽉 채우고, 그림과 포스터는 잘리지 않게 여백을 두고 담는다. */
+function isPhoto({ cover, coverFit }: FrontMatter): boolean {
+  return (
+    cover !== undefined && !cover.endsWith(".svg") && coverFit !== "contain"
+  );
+}
 
+/** 목록의 썸네일과 글 머리의 그림이 이 이름으로 짝지어져, 글을 열면 하나로 이어져 움직인다. */
 export function PostThumbnail({
   post,
-  size = "md",
+  isPriority = false,
 }: {
   post: FrontMatter;
-  size?: "md" | "sm";
+  /** 처음부터 화면에 보이는 자리면 미루지 않고 받는다. */
+  isPriority?: boolean;
 }) {
-  const { categories, seriesOrder, cover, coverFit } = post;
-  const series = categories
-    .map((tag) => ({ tag, info: getSeriesInfo(tag) }))
-    .find((c) => c.info);
-  const seriesTag = series?.tag;
-  const group = getGroup(getGroupIdByTag(seriesTag ?? categories[0]));
-  // 프로젝트 글은 제목이 추상적이라 그룹 라벨 대신 프로젝트 이름을 단다.
-  const projectName =
-    seriesTag && getSectionIdByTag(seriesTag) === "project"
-      ? series?.info?.name
-      : undefined;
-
-  const sm = size === "sm";
-  const photo =
-    cover !== undefined && !cover.endsWith(".svg") && coverFit !== "contain";
-  const label = cn(
-    "absolute font-mono text-foreground/60 uppercase",
-    photo &&
-      "rounded-full bg-background/80 px-1.5 py-0.5 text-foreground/80 backdrop-blur-sm",
-    sm
-      ? "top-1.5 text-[7px] tracking-[0.12em]"
-      : "top-3.5 text-[10px] tracking-[0.2em]",
-  );
-
   return (
-    <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-primary/5">
-      <img
-        src={cover}
-        alt=""
-        aria-hidden
-        loading="lazy"
-        className={cn(
-          "h-full w-full transition-transform duration-500 group-hover:scale-105",
-          photo ? "object-cover" : "object-contain",
-          !photo && (sm ? "p-1 pt-3" : "p-3 pt-8"),
+    <ViewTransition
+      name={post.isCoverRepeated ? undefined : `cover-${post.id}`}
+      share="cover"
+      default="none"
+    >
+      <div className="relative h-full w-full overflow-hidden rounded-[inherit] bg-primary/10">
+        {post.cover && (
+          <Image
+            src={post.cover}
+            alt=""
+            aria-hidden
+            fill
+            loading={isPriority ? "eager" : "lazy"}
+            className={cn(
+              "transition-transform duration-300 group-hover:scale-[1.03]",
+              isPhoto(post) ? "object-cover" : "object-contain p-[4%]",
+            )}
+          />
         )}
-      />
-      <span
-        className={cn(
-          label,
-          "flex items-center gap-1",
-          sm ? "left-2" : "left-4",
-        )}
-      >
-        <span
-          aria-hidden
-          className={cn(
-            "rounded-full bg-primary shadow-[0_0_8px_hsl(var(--primary))]",
-            sm ? "size-1" : "size-1.5",
-          )}
-        />
-        {projectName ?? group.label}
-      </span>
-      {seriesOrder && (
-        <span className={cn(label, "tabular-nums", sm ? "right-2" : "right-4")}>
-          {pad(seriesOrder.index)}/{pad(seriesOrder.total)}
-        </span>
-      )}
-    </div>
+      </div>
+    </ViewTransition>
   );
 }

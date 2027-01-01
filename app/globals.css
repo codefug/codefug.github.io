@@ -352,6 +352,11 @@
 ::view-transition-new(.page-enter) {
   animation: rise-in 240ms cubic-bezier(0.2, 0, 0, 1) 60ms both;
 }
+/* 썸네일이 글 머리의 그림으로 이어진다(components/post-card/post-thumbnail.tsx). */
+::view-transition-group(.cover) {
+  animation-duration: 320ms;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*),
   ::view-transition-old(*),

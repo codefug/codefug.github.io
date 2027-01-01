@@ -58,7 +58,7 @@ const SERIES_INFO: Partial<Record<Tag, SeriesInfo>> = {
   },
 };
 
-export function getSeriesInfo(tag: string): SeriesInfo | undefined {
+function getSeriesInfo(tag: string): SeriesInfo | undefined {
   return SERIES_INFO[tag as Tag];
 }
 
@@ -265,7 +265,7 @@ const GROUP_TO_SECTION_ID = new Map<CategoryGroupId, CategorySectionId>(
   ),
 );
 
-export function getSectionIdByTag(tag: string): CategorySectionId {
+function getSectionIdByTag(tag: string): CategorySectionId {
   return GROUP_TO_SECTION_ID.get(getGroupIdByTag(tag)) ?? FALLBACK_SECTION_ID;
 }
 

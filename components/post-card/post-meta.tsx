@@ -13,7 +13,7 @@ export function PostMeta({
   return (
     <div
       className={cn(
-        "flex items-center gap-2 text-muted-foreground/60 text-xs",
+        "flex items-center gap-2 text-muted-foreground text-xs",
         className,
       )}
     >
