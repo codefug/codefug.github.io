@@ -20,18 +20,23 @@ import ThemeProvider from "@/provider/theme-provider";
 import "./globals.css";
 
 // Google Fonts 한글은 unicode-range 조각으로 쪼개져 로딩 중 글자별로 굵기가 갈려 보여, 단일 가변 폰트를 self-host한다.
+// 원본은 2MB라 쓰는 글자만 남긴 파일을 scripts/subset-font.mjs가 dev와 build 앞에서 만든다.
 // weight 범위를 명시하지 않으면 WebKit에서 굵기가 잘못 렌더링된다.
 const pretendard = localFont({
-  src: "../node_modules/pretendard/dist/web/variable/woff2/PretendardVariable.woff2",
-  weight: "45 920",
+  src: "../assets/fonts/PretendardVariable.subset.woff2",
+  weight: "400 800",
   variable: "--font-pretendard",
   display: "swap",
+  // 먼저 받게 하면 CSS와 대역폭을 나눠 써 느린 휴대폰의 첫 화면이 0.2초 늦어진다. 폰트가 오는 때는 거의 같다.
+  preload: false,
 });
 
 const jetBrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
   subsets: ["latin"],
   display: "swap",
+  // 코드가 있는 글에서만 쓴다. 미리 받게 하면 모든 페이지가 받는다.
+  preload: false,
 });
 
 export const metadata: Metadata = {
