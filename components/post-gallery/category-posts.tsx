@@ -16,7 +16,7 @@ export function CategoryPosts({
 }: {
   /** 보기 방식을 묶음별로 따로 기억하기 위한 키 */
   scope: string;
-  /** 태그를 그대로 보여주기 어려운 경우(kkom-kkom 등)를 위해 받는다. */
+  /** 태그 slug 대신 시리즈 이름처럼 읽히는 라벨을 보여 주려고 받는다. */
   label: string;
   description?: string;
   posts: FrontMatter[];
@@ -24,7 +24,7 @@ export function CategoryPosts({
   const { viewMode, toggle } = useViewMode(scope);
 
   return (
-    <div className="mx-auto w-full max-w-350 px-4 py-8">
+    <div className="mx-auto w-full max-w-5xl px-4 py-8">
       <Link
         href={PATH.POSTS}
         className="mb-4 inline-flex items-center gap-1.5 text-muted-foreground text-sm transition-colors hover:text-foreground"
@@ -38,12 +38,10 @@ export function CategoryPosts({
         {description && (
           <p className="mb-1 text-muted-foreground">{description}</p>
         )}
-        <p className="text-muted-foreground/70 text-sm">
-          {`${posts.length}편`}
-        </p>
+        <p className="text-muted-foreground text-sm">{`${posts.length}편`}</p>
       </header>
 
-      <div className="mb-4 flex justify-end">
+      <div className="mb-8 flex justify-end">
         <ViewToggle viewMode={viewMode} onToggle={toggle} />
       </div>
 

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { PageTransition } from "@/components/layout/page-transition";
 import { CategoryPosts } from "@/components/post-gallery/category-posts";
 import { createAlternateLinks } from "@/components/seo/utils";
 import {
@@ -26,7 +27,7 @@ export async function generateMetadata({
   return {
     title: group.label,
     description: group.description,
-    alternates: createAlternateLinks(`${PATH.GROUPS}/${slug}`),
+    alternates: createAlternateLinks(PATH.GROUP_DETAIL(slug)),
   };
 }
 
@@ -43,12 +44,14 @@ export default async function Page({
   const posts = getPostsByGroup(getFrontMatterList(), groupId);
 
   return (
-    <CategoryPosts
-      scope={`group-${groupId}`}
-      label={group.label}
-      description={group.description}
-      posts={posts}
-    />
+    <PageTransition>
+      <CategoryPosts
+        scope={`group-${groupId}`}
+        label={group.label}
+        description={group.description}
+        posts={posts}
+      />
+    </PageTransition>
   );
 }
 

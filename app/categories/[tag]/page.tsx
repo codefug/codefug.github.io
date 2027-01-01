@@ -1,5 +1,6 @@
 import { uniq } from "es-toolkit";
 import type { Metadata } from "next";
+import { PageTransition } from "@/components/layout/page-transition";
 import { CategoryPosts } from "@/components/post-gallery/category-posts";
 import { createAlternateLinks } from "@/components/seo/utils";
 import { resolveTagLabel } from "@/constants/categories";
@@ -18,7 +19,7 @@ export async function generateMetadata({
   return {
     title: `${label} 글`,
     description: `${label} 카테고리의 글 목록입니다.`,
-    alternates: createAlternateLinks(`${PATH.CATEGORIES}/${tag}`),
+    alternates: createAlternateLinks(PATH.CATEGORY_DETAIL(tag)),
   };
 }
 
@@ -32,7 +33,9 @@ export default async function Page({
   const label = resolveTagLabel(tag);
 
   return (
-    <CategoryPosts scope={`category-${tag}`} label={label} posts={posts} />
+    <PageTransition>
+      <CategoryPosts scope={`category-${tag}`} label={label} posts={posts} />
+    </PageTransition>
   );
 }
 
