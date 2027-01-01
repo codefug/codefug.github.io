@@ -217,6 +217,11 @@
  * 움직임 줄이기 설정에서는 맨 아래 규칙이 화면 전환을 끄고, 나머지는 no-preference에서만 켠다.
  */
 
+/* 방문한 사람이 적은 글. 본문 폰트에는 이 사이트에 쓰인 글자만 있어, 한 이름 안에서 글꼴이 섞이지 않게 기기 폰트를 쓴다. */
+@utility font-typed {
+  font-family: system-ui, sans-serif;
+}
+
 /* 누르는 동안 살짝 작아져 눌렸다는 것을 바로 알린다. */
 @utility press {
   -webkit-tap-highlight-color: transparent;
@@ -516,6 +521,173 @@ html[data-underlay] body {
 /* 화면 아래에 떠 있는 버튼은 페이지에 붙은 것이라 함께 올라간다. */
 html[data-underlay] .above-underlay {
   translate: 0 calc(-1 * var(--underlay-height));
+}
+
+/* 놀이 페이지(components/play). 놀이는 보는 재미가 먼저라 다른 화면보다 크고 길게 움직인다. */
+.cookie-half[data-half="upper"] {
+  clip-path: polygon(
+    0 0,
+    92% 0,
+    70% 21%,
+    63% 25%,
+    58% 34%,
+    48% 39%,
+    43% 47%,
+    37% 53%,
+    0 53%
+  );
+}
+/* 갈라지기 전에는 위쪽 조각이 겹쳐 덮고 있어 이음매가 보이지 않는다. */
+.cookie-stage[data-phase="opened"] .cookie-half[data-half="lower"] {
+  clip-path: polygon(
+    92% 0,
+    100% 0,
+    100% 100%,
+    0 100%,
+    0 53%,
+    37% 53%,
+    43% 47%,
+    48% 39%,
+    58% 34%,
+    63% 25%,
+    70% 21%
+  );
+}
+.cookie-stage[data-phase="opened"] .cookie-half[data-half="upper"] {
+  transform: translate(-46%, -62%) rotate(-32deg) scale(0.8);
+}
+/* 다시 뽑으면 깨진 쿠키와 종이가 접시로 줄어들며 사라진다. */
+.cookie-stage[data-phase="clearing"] .cookie-half {
+  opacity: 0;
+  transform: scale(0.4);
+}
+.cookie-stage[data-phase="opened"] .cookie-half[data-half="lower"] {
+  transform: translate(40%, 54%) rotate(24deg) scale(0.8);
+}
+.cookie-paper {
+  opacity: 0;
+  transform: rotate(-14deg) scale(0.15, 0.04);
+}
+.cookie-stage[data-phase="opened"] .cookie-paper {
+  opacity: 1;
+  transform: none;
+}
+/* 하나를 깨는 동안 나머지는 뒤로 물러난다. */
+.cookie-stage:not([data-phase="pick"]) .cookie-pick {
+  opacity: 0.35;
+  transform: scale(0.8);
+}
+.cookie-crumb,
+.cookie-flash {
+  opacity: 0;
+}
+.pointer-tick {
+  transform-origin: 50% 36%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cookie-half {
+    transition: transform 520ms cubic-bezier(0.2, 1.5, 0.4, 1);
+  }
+  .cookie-stage[data-phase="clearing"] :is(.cookie-half, .cookie-paper) {
+    transition:
+      transform 240ms ease-in,
+      opacity 240ms;
+  }
+  .cookie-stage[data-phase="opened"] .cookie-paper {
+    transition:
+      transform 620ms cubic-bezier(0.2, 1.6, 0.4, 1) 120ms,
+      opacity 120ms 120ms;
+  }
+  .cookie-drop {
+    animation: cookie-drop 620ms calc(var(--i) * 60ms) backwards;
+  }
+  .cookie-pick {
+    transition:
+      transform 300ms cubic-bezier(0.3, 1.4, 0.5, 1),
+      opacity 240ms;
+  }
+  .cookie-pick:hover:enabled,
+  .cookie-pick:focus-visible {
+    transform: translateY(-10%) scale(1.14);
+  }
+  .cookie-pick:active:enabled {
+    transform: scale(0.94);
+  }
+  /* 골라 달라는 듯 차례로 들썩인다. */
+  .cookie-stage[data-phase="pick"] .cookie-idle {
+    animation: cookie-hop 3.6s calc(1.2s + var(--i) * 400ms) infinite;
+  }
+  .cookie-stage[data-phase="opened"] .cookie-crumb {
+    animation: cookie-crumb 900ms cubic-bezier(0.15, 0.7, 0.4, 1);
+  }
+  .cookie-stage[data-phase="opened"] .cookie-flash {
+    animation: cookie-flash 520ms ease-out;
+  }
+  .pop-in {
+    animation: pop-in 460ms cubic-bezier(0.2, 1.4, 0.4, 1) backwards;
+  }
+  .ladder-rung {
+    transform-box: fill-box;
+    animation: grow-x 320ms calc(var(--i) * 45ms) cubic-bezier(0.2, 0, 0, 1)
+      backwards;
+  }
+  .roulette-slice {
+    transition: opacity 300ms;
+  }
+}
+@keyframes cookie-drop {
+  from {
+    transform: translateY(-24rem) rotate(-160deg);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
+  }
+  55% {
+    transform: none;
+    animation-timing-function: ease-out;
+  }
+  75% {
+    transform: translateY(-22%) rotate(10deg);
+    animation-timing-function: ease-in;
+  }
+}
+@keyframes cookie-hop {
+  4% {
+    transform: translateY(-14%) rotate(-9deg);
+  }
+  8% {
+    transform: rotate(7deg);
+  }
+  12% {
+    transform: none;
+  }
+}
+@keyframes cookie-crumb {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  60% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translate(var(--x), calc(var(--y) + 4rem)) rotate(var(--spin));
+  }
+}
+@keyframes cookie-flash {
+  from {
+    opacity: 1;
+    transform: scale(0.3);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+}
+@keyframes pop-in {
+  from {
+    transform: scale(0.4);
+  }
 }
 
 /* 페이지 이동(components/layout/page-transition.tsx). 앞 화면은 짧게 빠져 기다리는 느낌을 주지 않는다. */
