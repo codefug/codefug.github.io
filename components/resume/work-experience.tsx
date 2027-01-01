@@ -59,9 +59,12 @@ export function TeamSection({
 export default function WorkExperienceSection({
   children,
   hideHeading = false,
+  className = "space-y-4",
 }: {
   children: ReactNode;
   hideHeading?: boolean;
+  /** 카드 사이 간격. 내용이 적은 쪽은 간격을 넓혀 아래 빈칸을 나눈다. */
+  className?: string;
 }) {
   return (
     <section>
@@ -70,7 +73,7 @@ export default function WorkExperienceSection({
           {RESUME.workExperience.title}
         </ResumeSectionHeading>
       )}
-      <div className="space-y-4">{children}</div>
+      <div className={className}>{children}</div>
     </section>
   );
 }

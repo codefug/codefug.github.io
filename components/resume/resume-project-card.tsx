@@ -12,16 +12,6 @@ function ProjectCategoryDetail({ detail }: { detail: DetailItem }) {
   return (
     <li className="ml-3.5 list-disc">
       <RichText>{detail.text}</RichText>
-      {detail.subItems && (
-        <ul className="mt-1 space-y-1 pl-3.5">
-          {detail.subItems.map((s, j) => (
-            // biome-ignore lint/suspicious/noArrayIndexKey: static content
-            <li key={j} className="ml-3.5 list-disc">
-              <RichText>{s}</RichText>
-            </li>
-          ))}
-        </ul>
-      )}
     </li>
   );
 }
@@ -30,7 +20,7 @@ function DetailList({ details }: { details: DetailItem[] }) {
   return (
     <ul
       className={cn(
-        "mt-1 space-y-1 text-[11px] text-gray-700 leading-[1.45] dark:text-gray-300",
+        "mt-1 space-y-1.5 text-[11px] text-gray-700 leading-[1.45] dark:text-gray-300",
         UNDERLINE_STRONG,
       )}
     >
@@ -110,7 +100,7 @@ export default function ResumeProjectCard({
 
       {categories.length > 0 && (
         // 카테고리가 여러 개면 간격이 쌓여 페이지를 넘기므로 과하게 벌리지 않는다.
-        <div className="mt-2 space-y-2.5">
+        <div className="mt-2.5 space-y-4.5">
           {categories.map((cat, i) => (
             <ProjectCategory key={cat.title ?? i} category={cat} />
           ))}

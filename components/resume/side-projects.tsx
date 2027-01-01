@@ -1,26 +1,31 @@
 import { ExternalLink } from "lucide-react";
 import Link from "next/link";
+import { absoluteUrl } from "@/constants/site";
 import { RESUME, type SideProjectItem } from "@/content/resume";
+import { cn } from "@/lib/utils";
 import { ResumeSectionHeading } from "./resume-section-heading";
-import { RichText } from "./rich-text";
+import { RichText, UNDERLINE_STRONG } from "./rich-text";
 
 function SideProjectCard({ item }: { item: SideProjectItem }) {
   return (
     <article>
-      <div className="flex items-center gap-3">
+      <div className="flex items-baseline gap-3">
         {item.url ? (
           <Link
-            href={item.url}
-            className="inline-flex items-center gap-1 font-semibold text-primary hover:underline"
+            href={absoluteUrl(item.url)}
+            className="inline-flex items-center gap-1 font-bold text-[15px] text-primary hover:underline"
           >
             {item.title}
             <ExternalLink size={13} />
           </Link>
         ) : (
-          <span className="font-semibold text-gray-900 dark:text-white">
+          <span className="font-bold text-[15px] text-gray-900 dark:text-white">
             {item.title}
           </span>
         )}
+        <span className="text-gray-500 text-xs dark:text-gray-400">
+          {item.duration}
+        </span>
         {item.github && (
           <a
             href={item.github}
@@ -32,16 +37,21 @@ function SideProjectCard({ item }: { item: SideProjectItem }) {
           </a>
         )}
       </div>
-      <p className="mt-1 text-[11px] text-gray-600 dark:text-gray-400">
+      <p className="mt-1.5 text-[11px] text-gray-700 leading-[1.45] dark:text-gray-300">
         <RichText>{item.description}</RichText>
       </p>
-      <p className="mt-1.5 text-gray-400 text-xs dark:text-gray-500">
+      <p className="mt-1 text-[11px] text-gray-400 dark:text-gray-500">
         {item.stack.join(", ")}
       </p>
-      <ul className="mt-1.5 space-y-0.5 text-[11px] text-gray-700 leading-[1.45] dark:text-gray-300">
+      <ul
+        className={cn(
+          "mt-2.5 space-y-1.5 border-primary/30 border-l-2 pl-3 text-[11px] text-gray-700 leading-[1.45] dark:text-gray-300",
+          UNDERLINE_STRONG,
+        )}
+      >
         {item.details.map((d, i) => (
           // biome-ignore lint/suspicious/noArrayIndexKey: static content
-          <li key={i} className="ml-4 list-disc">
+          <li key={i} className="ml-3.5 list-disc">
             <RichText>{d}</RichText>
           </li>
         ))}

@@ -20,11 +20,6 @@ export default function OpenSource() {
               {item.title}
               <ExternalLink size={12} />
             </Link>
-            {item.description && (
-              <div className="text-gray-700 dark:text-gray-300">
-                {item.description}
-              </div>
-            )}
           </li>
         ))}
       </ul>

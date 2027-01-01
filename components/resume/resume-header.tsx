@@ -1,13 +1,16 @@
 import { Globe, Mail } from "lucide-react";
+import type { Route } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import type { ComponentType } from "react";
 import GithubIcon from "@/assets/icons/GithubIcon";
 import LinkedInIcon from "@/assets/icons/LinkedInIcon";
+import { IMAGE } from "@/constants/image";
 import {
   CONTACT_EMAIL,
   displayUrl,
   GITHUB_URL,
+  LINKEDIN_URL,
   SITE_URL,
 } from "@/constants/site";
 import { RESUME } from "@/content/resume";
@@ -18,7 +21,7 @@ type ContactItem = {
   Icon: ComponentType<{ className?: string }>;
   label: string;
   value: string;
-  href: string;
+  href: Route;
 };
 
 function ContactListItem({ Icon, label, value, href }: ContactItem) {
@@ -59,7 +62,7 @@ export default function ResumeHeader({ className }: { className?: string }) {
       Icon: LinkedInIcon,
       label: contact.linkedin,
       value: contact.linkedinValue,
-      href: contact.linkedinHref,
+      href: LINKEDIN_URL,
     },
     {
       Icon: Globe,
@@ -76,14 +79,15 @@ export default function ResumeHeader({ className }: { className?: string }) {
         사진 크기, gap, 연락처 폰트를 바꿀 때는 이 줄이 꺾이는지부터 확인할 것.
       */}
       <div className="flex items-start gap-4">
-        <div className="relative size-24 shrink-0">
+        {/* 사진의 오른쪽 끝이 어깨선에 맞도록 조금 키우고 기준점을 옮긴다. */}
+        <div className="relative size-24 shrink-0 overflow-hidden rounded-xl">
           <Image
-            src="/images/profile/image.jpg"
+            src={IMAGE.RESUME_PHOTO}
             alt="이승현 프로필"
             fill
             loading="eager"
             fetchPriority="high"
-            className="overflow-hidden rounded-full object-cover object-top"
+            className="origin-[67%_60%] scale-[1.29] object-cover"
           />
         </div>
 

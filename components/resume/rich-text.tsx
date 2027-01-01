@@ -10,6 +10,7 @@ type Token =
   | { type: "underline"; content: string; start: number }
   | { type: "link"; url: string; content: string; start: number };
 
+/** 마크다운은 `**50%**로`처럼 기호 뒤에 한글이 붙으면 굵게 바꾸지 못해 표시를 따로 둔다. */
 const COMBINED_RE =
   /\[B\](.+?)\[\/B\]|\[U\](.+?)\[\/U\]|\[L:([^\]]+)\](.+?)\[\/L\]/g;
 
@@ -91,20 +92,15 @@ function RichTokens({ line }: { line: string }) {
 
 export function RichText({ children }: { children: string }) {
   const lines = children.split("\n");
-  // 줄 내용이 겹칠 수 있으니 원문 내 시작 오프셋을 안정 키로 쓴다.
-  let offset = 0;
   return (
     <>
-      {lines.map((line, lineIndex) => {
-        const lineStart = offset;
-        offset += line.length + 1;
-        return (
-          <Fragment key={lineStart}>
-            {lineIndex > 0 && <br />}
-            <RichTokens line={line} />
-          </Fragment>
-        );
-      })}
+      {lines.map((line, lineIndex) => (
+        // biome-ignore lint/suspicious/noArrayIndexKey: 정해진 글이라 순서가 바뀌지 않는다. 같은 줄이 두 번 나올 수 있다.
+        <Fragment key={lineIndex}>
+          {lineIndex > 0 && <br />}
+          <RichTokens line={line} />
+        </Fragment>
+      ))}
     </>
   );
 }
