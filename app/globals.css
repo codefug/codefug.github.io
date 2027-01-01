@@ -339,6 +339,40 @@
   }
 }
 
+/* 소개 페이지의 명함(components/about/name-card.tsx). */
+.card-stage {
+  perspective: 1000px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .name-card {
+    transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    transition: transform 200ms ease-out;
+  }
+  .qr-turn {
+    animation: qr-turn 280ms ease-out;
+  }
+  .waving-hand {
+    transform-origin: 70% 80%;
+    animation: wave 900ms ease-in-out 500ms;
+  }
+}
+@keyframes qr-turn {
+  from {
+    transform: perspective(800px) rotateY(80deg);
+    opacity: 0;
+  }
+}
+@keyframes wave {
+  20%,
+  60% {
+    transform: rotate(14deg);
+  }
+  40%,
+  80% {
+    transform: rotate(-8deg);
+  }
+}
+
 /*
  * 아래에서 올라오는 창(components/ui/bottom-sheet.tsx). 값은 Base UI Drawer 공식 예제를 따른다.
  * 끄는 동안에는 손가락을 바로 따라가고, 놓으면 튕긴 세기만큼 빠르게 닫힌다.
