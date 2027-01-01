@@ -12,7 +12,7 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "dev": "node scripts/subset-font.mjs && next dev",
-    "build": "node scripts/subset-font.mjs && next build",
+    "build": "node scripts/subset-font.mjs && node scripts/og-images.mjs && next build",
     "start": "pnpm dlx serve@latest out",
     "lint": "biome check --write .",
     "lint:check": "biome check .",

@@ -56,4 +56,5 @@ next-env.d.ts
 # 공개 저장소에 두지 않는다. 발행한 글은 markdown/ 아래로 간다.
 docs/plans/
 
+/public/og/
 /assets/fonts/
