@@ -1,44 +1,38 @@
-import { escape as escapeXml } from "es-toolkit";
+import { Feed } from "feed";
+import { PATH } from "@/constants/path";
 import {
-  SITE_URL as BASE_URL,
+  absoluteUrl,
+  pageUrl,
   SITE_DESCRIPTION,
   SITE_TITLE,
+  SITE_URL,
 } from "@/constants/site";
 import { getFrontMatterList } from "@/lib/posts";
 
 export const dynamic = "force-static";
 
 export function GET() {
-  const posts = getFrontMatterList();
+  const feed = new Feed({
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    link: SITE_URL,
+    language: "ko",
+    feedLinks: { rss: absoluteUrl(PATH.RSS) },
+    generator: false,
+  });
 
-  const items = posts
-    .map(
-      (post) => `
-    <item>
-      <title>${escapeXml(post.title)}</title>
-      <link>${BASE_URL}/posts/${post.id}/</link>
-      <guid>${BASE_URL}/posts/${post.id}/</guid>
-      <description>${escapeXml(post.excerpt)}</description>
-      <pubDate>${new Date(post.date).toUTCString()}</pubDate>
-    </item>`,
-    )
-    .join("");
+  for (const post of getFrontMatterList()) {
+    const url = pageUrl(PATH.POST_DETAIL(post.id));
+    feed.addItem({
+      title: post.title,
+      id: url,
+      link: url,
+      description: post.excerpt,
+      date: new Date(post.date),
+    });
+  }
 
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>${escapeXml(SITE_TITLE)}</title>
-    <link>${BASE_URL}</link>
-    <description>${escapeXml(SITE_DESCRIPTION)}</description>
-    <language>ko</language>
-    <atom:link href="${BASE_URL}/rss.xml" rel="self" type="application/rss+xml"/>
-    ${items}
-  </channel>
-</rss>`;
-
-  return new Response(xml, {
-    headers: {
-      "Content-Type": "application/xml; charset=utf-8",
-    },
+  return new Response(feed.rss2(), {
+    headers: { "Content-Type": "application/xml; charset=utf-8" },
   });
 }
