@@ -7,23 +7,6 @@ import ImageOverlay from "./components/mdx/image-overlay";
 import Mermaid from "./components/mdx/mermaid-lazy";
 import processCallout from "./lib/callout";
 
-/** h1부터 h6까지 차례로 입히는 형광펜 색(app/hltr.css). */
-const HEADING_HIGHLIGHTS = [
-  "hltr-red",
-  "hltr-orange",
-  "hltr-yellow",
-  "hltr-green",
-  "hltr-cyan",
-  "hltr-blue",
-];
-
-const heading =
-  (level: number) => (props: { id?: string; children?: ReactNode }) =>
-    createElement(`h${level}`, {
-      className: HEADING_HIGHLIGHTS[level - 1],
-      ...props,
-    });
-
 /** ```mermaid 코드 블록이면 다이어그램 원문을, 아니면 null을 돌려준다. */
 function getMermaidCode(preChildren: ReactNode): string | null {
   if (!preChildren || typeof preChildren !== "object") return null;
@@ -47,12 +30,6 @@ function getMermaidCode(preChildren: ReactNode): string | null {
 
 export function useMDXComponents(components: MDXComponents): MDXComponents {
   return {
-    h1: heading(1),
-    h2: heading(2),
-    h3: heading(3),
-    h4: heading(4),
-    h5: heading(5),
-    h6: heading(6),
     blockquote: (props) => {
       const { children } = props;
       const { type, title, content } = processCallout(children);
