@@ -10,6 +10,7 @@ import {
   type NavigationLink,
 } from "@/constants/navigation";
 import { cn } from "@/lib/utils";
+import { useUsedTags } from "@/provider/used-tags-provider";
 import {
   Tooltip,
   TooltipContent,
@@ -17,11 +18,9 @@ import {
   TooltipTrigger,
 } from "../ui/tooltip";
 
-export const HeaderNavigation = memo(function HeaderNavigation({
-  usedTags,
-}: {
-  usedTags: string[];
-}) {
+export const HeaderNavigation = memo(function HeaderNavigation() {
+  const usedTags = useUsedTags();
+
   return (
     <TooltipProvider delayDuration={150}>
       <nav className="flex items-center gap-1 font-semibold text-sm md:text-base">

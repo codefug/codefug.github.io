@@ -9,13 +9,7 @@ import Footer from "./footer";
 import Header from "./header";
 import { ScrollUpButton } from "./scroll-up-button";
 
-export default function SiteLayout({
-  usedTags,
-  children,
-}: {
-  usedTags: string[];
-  children: ReactNode;
-}) {
+export default function SiteLayout({ children }: { children: ReactNode }) {
   const { state } = useSidebar();
   const pathname = usePathname();
 
@@ -31,7 +25,7 @@ export default function SiteLayout({
           "motion-reduce:transition-none lg:w-[calc(100%-var(--sidebar-width))]",
       )}
     >
-      {!isChromeLess && <Header usedTags={usedTags} />}
+      {!isChromeLess && <Header />}
       <div className="flex-1">{children}</div>
       {!isChromeLess && (
         <>

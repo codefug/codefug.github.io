@@ -11,7 +11,7 @@ import { SidebarToggleButton } from "../sidebar/sidebar-toggle-button";
 import { HeaderNavigation } from "./header-navigation";
 import { ThemeToggle } from "./theme-toggle";
 
-export default function Header({ usedTags }: { usedTags: string[] }) {
+export default function Header() {
   const isShow = useShowFloatingHeader();
   const pathName = usePathname();
   // 글 목록(/posts/)이 아닌 글 본문(/posts/<id>/)에서만 띄운다.
@@ -42,7 +42,7 @@ export default function Header({ usedTags }: { usedTags: string[] }) {
             </Link>
           </section>
           <section className="flex items-center gap-4 font-semibold text-sm md:text-base">
-            <HeaderNavigation usedTags={usedTags} />
+            <HeaderNavigation />
             <ThemeToggle />
           </section>
         </div>

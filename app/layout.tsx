@@ -17,6 +17,7 @@ import {
 } from "@/constants/site";
 import { getFrontMatterList } from "@/lib/posts";
 import ThemeProvider from "@/provider/theme-provider";
+import { UsedTagsProvider } from "@/provider/used-tags-provider";
 import "./globals.css";
 
 // Google Fonts 한글은 unicode-range 조각으로 쪼개져 로딩 중 글자별로 굵기가 갈려 보여, 단일 가변 폰트를 self-host한다.
@@ -93,10 +94,12 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <SidebarShell>
-            <AppSidebar frontMatterList={getFrontMatterList()} />
-            <SiteLayout usedTags={usedTags()}>{children}</SiteLayout>
-          </SidebarShell>
+          <UsedTagsProvider value={usedTags()}>
+            <SidebarShell>
+              <AppSidebar frontMatterList={getFrontMatterList()} />
+              <SiteLayout>{children}</SiteLayout>
+            </SidebarShell>
+          </UsedTagsProvider>
         </ThemeProvider>
       </body>
     </html>
