@@ -1,14 +1,15 @@
 import type { MetadataRoute } from "next";
 import { GROUPS_WITH_PAGE, toGroupSlug } from "@/constants/categories";
 import { PATH } from "@/constants/path";
-import { SITE_URL as BASE_URL } from "@/constants/site";
+import { PLAY } from "@/constants/play";
+import { pageUrl } from "@/constants/site";
 import { buildSeriesSummaries, getPostsByGroup } from "@/lib/post-grouping";
 import { getFrontMatterList } from "@/lib/posts";
 
 const postFrontMatter = getFrontMatterList();
 const postSiteMap: MetadataRoute.Sitemap = postFrontMatter.map((post) => {
   return {
-    url: `${BASE_URL}${PATH.POSTS}/${post.id}`,
+    url: pageUrl(PATH.POST_DETAIL(post.id)),
     lastModified: new Date(post.date),
     changeFrequency: "monthly",
     priority: 0.7,
@@ -18,7 +19,7 @@ const postSiteMap: MetadataRoute.Sitemap = postFrontMatter.map((post) => {
 const seriesSiteMap: MetadataRoute.Sitemap = buildSeriesSummaries(
   postFrontMatter,
 ).map(({ slug, endDate }) => ({
-  url: `${BASE_URL}${PATH.SERIES}/${slug}`,
+  url: pageUrl(PATH.SERIES_DETAIL(slug)),
   lastModified: new Date(endDate),
   changeFrequency: "monthly",
   priority: 0.8,
@@ -28,7 +29,7 @@ const seriesSiteMap: MetadataRoute.Sitemap = buildSeriesSummaries(
 const groupSiteMap: MetadataRoute.Sitemap = GROUPS_WITH_PAGE.filter(
   (groupId) => getPostsByGroup(postFrontMatter, groupId).length > 0,
 ).map((groupId) => ({
-  url: `${BASE_URL}${PATH.GROUPS}/${toGroupSlug(groupId)}`,
+  url: pageUrl(PATH.GROUP_DETAIL(toGroupSlug(groupId))),
   lastModified: new Date(),
   changeFrequency: "monthly",
   priority: 0.7,
@@ -39,26 +40,40 @@ export const dynamic = "force-static";
 export default function sitemap(): MetadataRoute.Sitemap {
   const basePages: MetadataRoute.Sitemap = [
     {
-      url: BASE_URL,
+      url: pageUrl(PATH.HOME),
       lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 1,
     },
     {
-      url: `${BASE_URL}${PATH.POSTS}`,
+      url: pageUrl(PATH.POSTS),
       lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
-      url: `${BASE_URL}${PATH.SERIES}`,
+      url: pageUrl(PATH.SERIES),
       lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 0.8,
     },
-    // 이력서와 경력기술서는 링크로만 전달하는 문서라 넣지 않는다. 페이지의 noindex와 짝이다.
     {
-      url: `${BASE_URL}${PATH.SEARCH}`,
+      url: pageUrl(PATH.ABOUT),
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    ...[PATH.PLAY, ...Object.values(PLAY).map(({ href }) => href)].map(
+      (path) => ({
+        url: pageUrl(path),
+        lastModified: new Date(),
+        changeFrequency: "monthly" as const,
+        priority: 0.5,
+      }),
+    ),
+    // 이력서는 링크로만 전달하는 문서라 넣지 않는다. 페이지의 noindex와 짝이다.
+    {
+      url: pageUrl(PATH.SEARCH),
       lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 0.8,

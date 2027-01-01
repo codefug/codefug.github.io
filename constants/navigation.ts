@@ -41,6 +41,20 @@ const NAVIGATION_ITEMS: NavigationItem[] = [
     href: PATH.CATEGORY_DETAIL(TAG_LIST.ME),
   },
   {
+    label: "Play",
+    description: "글을 읽다가 잠깐 쉬어 가는 곳",
+    summary: "잠깐 쉬어 가기",
+    ariaLabel: "놀이 페이지로 이동",
+    href: PATH.PLAY,
+  },
+  {
+    label: "About",
+    description: "저를 소개하는 페이지와 QR 명함",
+    summary: "소개와 QR 명함",
+    ariaLabel: "소개 페이지로 이동",
+    href: PATH.ABOUT,
+  },
+  {
     label: "Career",
     description: "경력과 성과를 한곳에",
     summary: "이력서",
