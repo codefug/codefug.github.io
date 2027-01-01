@@ -18,9 +18,6 @@ export const PATH = {
   CATEGORY_DETAIL: (tag: string) => route(`/categories/${tag}`),
   /** 그룹 이름은 constants/categories.ts의 toGroupSlug로 바꿔 넣는다. */
   GROUP_DETAIL: (slug: string) => route(`/groups/${slug}`),
-  /** 아직 옮기지 않은 곳이 쓴다. */
-  CATEGORIES: "/categories",
-  GROUPS: "/groups",
   PLAY: "/play",
   PLAY_LADDER: "/play/ladder",
   PLAY_ROULETTE: "/play/roulette",
@@ -67,9 +64,3 @@ export function isPostPath(pathname: string): boolean {
 export function isPrintPath(pathname: string): boolean {
   return isSamePath(pathname, PATH.RESUME);
 }
-
-/** 사이드바와 그 토글 버튼을 함께 숨긴다. */
-export const isSidebarOffPath = isPrintPath;
-
-/** 헤더와 푸터를 숨긴다. */
-export const isChromeLessPath = isPrintPath;
