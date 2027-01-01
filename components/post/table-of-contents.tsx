@@ -1,55 +1,51 @@
 "use client";
 
-import { List, X } from "lucide-react";
-import { type ReactNode, useCallback, useState } from "react";
-import { useEventListener } from "usehooks-ts";
+import { useWindowEvent } from "@mantine/hooks";
+import { List } from "lucide-react";
+import { useLayoutEffect, useRef, useState } from "react";
+import { useScrollDirection } from "@/hooks/use-scroll-direction";
 import useTableOfContents, {
   type TocHeading,
 } from "@/hooks/use-table-of-contents";
 import { cn } from "@/lib/utils";
+import { LazyBottomSheet, preloadBottomSheet } from "../ui/lazy-bottom-sheet";
+import { useSidebar } from "../ui/sidebar";
 
-const PANEL_ID = "table-of-contents";
-
-/** 고정 헤더에 가려지지 않도록 목표 위치보다 이만큼 위에서 멈춘다. */
-const SCROLL_OFFSET = 96;
-
-// 목차는 훑어보는 용도라 heading 계층별로 들여쓰지 않는다.
-const TOC_ITEM_CLASS =
-  "block w-full rounded-r-md border-l-2 py-1.5 pr-2 pl-3 text-left text-sm no-underline transition-all duration-150 ease-in-out hover:cursor-pointer";
-
-function scrollToHeading(id: string) {
-  const target = document.getElementById(id);
-  if (!target) return;
-
-  window.scrollTo({
-    top: target.getBoundingClientRect().top + window.scrollY - SCROLL_OFFSET,
-    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-      ? "auto"
-      : "smooth",
-  });
-}
-
-// 상시 노출하면 본문 폭을 잡아먹으므로 버튼으로 열 때만 자리를 쓴다.
+// 본문 옆에 빈자리가 있으면 거기에 늘 보이고, 없으면 버튼으로 열 때만 자리를 쓴다.
 export default function TableOfContents() {
   const { headings, activeId } = useTableOfContents();
+  const { state } = useSidebar();
+  const hasRail = state === "collapsed";
   const [isOpen, setIsOpen] = useState(false);
-  const close = useCallback(() => setIsOpen(false), []);
 
   if (!headings.length) return null;
 
   return (
     <>
-      <TocTrigger isOpen={isOpen} onOpen={() => setIsOpen(true)} />
-      <TocPanel isOpen={isOpen} onClose={close}>
+      {hasRail && (
+        <aside className="not-prose absolute top-0 left-full ml-10 hidden h-full w-48 xl:block print:hidden">
+          <div className="sticky top-24">
+            <TocList headings={headings} activeId={activeId} />
+          </div>
+        </aside>
+      )}
+      <TocTrigger
+        isOpen={isOpen}
+        onOpen={() => setIsOpen(true)}
+        className={hasRail ? "xl:hidden" : undefined}
+      />
+      <LazyBottomSheet
+        isOpen={isOpen}
+        onClose={() => setIsOpen(false)}
+        title="목차"
+        className="max-w-md"
+      >
         <TocList
           headings={headings}
           activeId={activeId}
-          onSelect={(id) => {
-            scrollToHeading(id);
-            close();
-          }}
+          onSelect={() => setIsOpen(false)}
         />
-      </TocPanel>
+      </LazyBottomSheet>
     </>
   );
 }
@@ -57,79 +53,32 @@ export default function TableOfContents() {
 function TocTrigger({
   isOpen,
   onOpen,
+  className,
 }: {
   isOpen: boolean;
   onOpen: () => void;
+  className?: string;
 }) {
+  const isScrollingDown = useScrollDirection() === "down";
+
   return (
     <button
       type="button"
+      {...preloadBottomSheet}
       onClick={onOpen}
       aria-label="목차 열기"
       aria-expanded={isOpen}
-      aria-controls={PANEL_ID}
+      aria-haspopup="dialog"
       className={cn(
-        "fixed top-1/2 right-4 z-30 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border bg-card/95 text-muted-foreground shadow-lg backdrop-blur-sm transition-opacity hover:bg-primary/10 hover:text-primary print:hidden",
+        // 화면 가운데 오른쪽에 두면 좁은 화면에서 본문 글자를 가린다. 맨 위로 버튼 바로 위, 모서리에 둔다.
+        "above-underlay fixed right-5 bottom-18 z-30 flex size-11 cursor-pointer items-center justify-center rounded-full border bg-card text-muted-foreground shadow-sm hover:bg-primary/10 hover:text-primary print:hidden",
         isOpen && "pointer-events-none opacity-0",
+        isScrollingDown && "max-sm:pointer-events-none max-sm:opacity-0",
+        className,
       )}
     >
-      <List className="h-5 w-5" />
+      <List className="h-4.5 w-4.5" />
     </button>
-  );
-}
-
-// 패널 바깥은 전부 backdrop이 덮으므로 바깥 클릭은 backdrop 클릭으로 닫힌다.
-function TocPanel({
-  isOpen,
-  onClose,
-  children,
-}: {
-  isOpen: boolean;
-  onClose: () => void;
-  children: ReactNode;
-}) {
-  useEventListener("keydown", (event) => {
-    if (isOpen && event.key === "Escape") onClose();
-  });
-
-  return (
-    <>
-      <div
-        aria-hidden
-        onClick={onClose}
-        className={cn(
-          "fixed inset-0 z-30 bg-background/40 backdrop-blur-sm transition-opacity duration-200 print:hidden",
-          isOpen ? "opacity-100" : "pointer-events-none opacity-0",
-        )}
-      />
-      <div
-        id={PANEL_ID}
-        className={cn(
-          "fixed z-40 overflow-hidden border bg-card shadow-2xl transition-all duration-200 print:hidden",
-          "inset-x-0 top-0 rounded-b-2xl",
-          "sm:inset-x-auto sm:top-20 sm:right-4 sm:w-80 sm:rounded-2xl",
-          isOpen
-            ? "translate-y-0 opacity-100 sm:translate-x-0"
-            : "pointer-events-none -translate-y-full opacity-0 sm:translate-x-4 sm:translate-y-0",
-        )}
-      >
-        <div className="flex items-center justify-between border-border/50 border-b px-4 py-3">
-          <div className="flex items-center gap-2">
-            <span className="h-3.5 w-1 rounded-full bg-primary" />
-            <h2 className="font-semibold text-foreground text-sm">목차</h2>
-          </div>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="목차 닫기"
-            className="flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-          >
-            <X className="h-4 w-4" />
-          </button>
-        </div>
-        {children}
-      </div>
-    </>
   );
 }
 
@@ -140,30 +89,58 @@ function TocList({
 }: {
   headings: TocHeading[];
   activeId: string | null;
-  onSelect: (id: string) => void;
+  onSelect?: () => void;
 }) {
+  const listRef = useRef<HTMLElement>(null);
+  const markerRef = useRef<HTMLSpanElement>(null);
+
+  // 표시 막대 하나가 지금 읽는 항목으로 미끄러져 간다. 항목마다 줄 수가 달라 위치를 재서 옮긴다.
+  const placeMarker = () => {
+    const list = listRef.current;
+    const marker = markerRef.current;
+    const active = list?.querySelector<HTMLElement>("[aria-current]");
+    if (!list || !marker || !active) return;
+    const { offsetTop: top, offsetHeight: height } = active;
+    marker.style.translate = `0 ${top}px`;
+    marker.style.height = `${height}px`;
+    // 목차가 길면 읽는 항목이 목록 밖에 있을 수 있다. scrollIntoView는 읽던 글까지 움직여 쓰지 않는다.
+    const isSeen =
+      top >= list.scrollTop &&
+      top + height <= list.scrollTop + list.clientHeight;
+    if (!isSeen) list.scrollTop = top - (list.clientHeight - height) / 2;
+  };
+  // biome-ignore lint/correctness/useExhaustiveDependencies: 읽는 항목이 바뀔 때만 다시 잰다
+  useLayoutEffect(placeMarker, [activeId, headings]);
+  useWindowEvent("resize", placeMarker);
+
   return (
     <nav
-      className="max-h-[60vh] overflow-auto px-3 py-3 sm:max-h-[calc(100vh-12rem)]"
-      aria-label="목차 네비게이션"
+      ref={listRef}
+      className="relative max-h-[60vh] overflow-auto border-border border-l sm:max-h-[calc(100vh-12rem)]"
+      aria-label="목차"
     >
+      <span
+        ref={markerRef}
+        aria-hidden="true"
+        className="absolute top-0 left-0 w-0.5 bg-primary transition-[translate] duration-250 ease-out motion-reduce:transition-none"
+      />
       {headings.map((heading) => {
         const isActive = activeId === heading.id;
         return (
-          <button
-            type="button"
+          <a
             key={heading.id}
-            onClick={() => onSelect(heading.id)}
+            href={`#${encodeURIComponent(heading.id)}`}
+            onClick={onSelect}
             className={cn(
-              TOC_ITEM_CLASS,
+              "block pointer-coarse:py-3 py-1.5 pr-2 pl-4 text-sm leading-snug no-underline transition-colors",
               isActive
-                ? "border-primary bg-primary/5 font-medium text-primary"
-                : "border-transparent text-muted-foreground hover:border-primary/40 hover:bg-muted/60 hover:text-foreground",
+                ? "font-medium text-primary"
+                : "text-muted-foreground hover:text-foreground",
             )}
             aria-current={isActive ? "location" : undefined}
           >
             {heading.text}
-          </button>
+          </a>
         );
       })}
     </nav>
