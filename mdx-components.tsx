@@ -3,7 +3,7 @@ import { createElement, type ReactNode } from "react";
 import Callout from "./components/mdx/callout";
 import CodeOverlay from "./components/mdx/code-overlay";
 import CustomLink from "./components/mdx/custom-link";
-import ImageOverlay from "./components/mdx/image-overlay";
+import MdxImage from "./components/mdx/mdx-image";
 import Mermaid from "./components/mdx/mermaid-lazy";
 import processCallout from "./lib/callout";
 
@@ -51,7 +51,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
       <td className="break-keep first:whitespace-nowrap" {...props} />
     ),
     a: CustomLink,
-    img: (props) => <ImageOverlay {...props} />,
+    img: MdxImage,
     ...components,
   };
 }
