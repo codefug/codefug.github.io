@@ -251,6 +251,22 @@
   }
 }
 
+/* 스크롤에 묶인 움직임은 JS 없이 브라우저가 돌린다. 지원하지 않으면 움직임 없이 다 보인다. */
+@supports (animation-timeline: view()) {
+  .reading-progress {
+    animation: grow-x linear both;
+    animation-timeline: scroll(root);
+  }
+
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: rise-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+
 /* 0.2초 안에 끝나면 보이지 않는다(components/ui/loading-bar.tsx). */
 .loading-bar {
   position: fixed;
