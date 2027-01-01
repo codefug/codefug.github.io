@@ -8,6 +8,7 @@ import { SidebarShell } from "@/components/layout/sidebar-shell";
 import SiteLayout from "@/components/layout/site-layout";
 import { createAlternateLinks } from "@/components/seo/utils";
 import AppSidebar from "@/components/sidebar/app-sidebar";
+import { URL_HASH } from "@/constants/path";
 import {
   AUTHOR_NAME,
   SITE_DESCRIPTION,
@@ -78,16 +79,15 @@ export default function RootLayout({
       className={`${pretendard.variable} ${jetBrainsMono.variable}`}
       suppressHydrationWarning
     >
-      <head>
-        <link
-          rel="preload"
-          as="image"
-          href="/images/me.jpg"
-          fetchPriority="high"
-        />
-      </head>
       <GoogleTagManager gtmId={process.env.NEXT_PUBLIC_GTM_ID as string} />
       <body className="font-sans antialiased">
+        {/* 사이드바와 헤더 링크를 다 지나지 않고 키보드로 바로 본문에 갈 수 있게 한다. */}
+        <a
+          href={`#${URL_HASH.MAIN_CONTENT}`}
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:border focus:border-border focus:bg-card focus:px-4 focus:py-2 focus:text-sm print:hidden"
+        >
+          본문으로 건너뛰기
+        </a>
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
