@@ -6,7 +6,7 @@ export default function CustomLink({
   href,
   children,
   ...props
-}: PropsWithChildren<LinkProps>) {
+}: PropsWithChildren<LinkProps<string>>) {
   const url = href.toString();
   if (url.startsWith(PATH.HOME)) return <Link href={href}>{children}</Link>;
 
