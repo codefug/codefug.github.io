@@ -1,14 +1,14 @@
 "use client";
 
-import { trimEnd } from "es-toolkit";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { memo } from "react";
+import { memo, useId } from "react";
+import { LinkPending } from "@/components/layout/link-pending";
 import {
   getNavigationItems,
   type NavigationItem,
-  type NavigationLink,
 } from "@/constants/navigation";
+import { isSamePath } from "@/constants/path";
 import { cn } from "@/lib/utils";
 import { useUsedTags } from "@/provider/used-tags-provider";
 import {
@@ -18,25 +18,20 @@ import {
   TooltipTrigger,
 } from "../ui/tooltip";
 
+/** 메뉴 위를 지나가기만 할 때는 설명이 뜨지 않게 한다. */
+const TOOLTIP_DELAY_MS = 150;
+
 export const HeaderNavigation = memo(function HeaderNavigation() {
   const usedTags = useUsedTags();
 
   return (
-    <TooltipProvider delayDuration={150}>
+    <TooltipProvider delay={TOOLTIP_DELAY_MS}>
       <nav className="flex items-center gap-1 font-semibold text-sm md:text-base">
         {getNavigationItems(usedTags).map((item) => {
-          // 사이드바에도 있는 메뉴라 모바일에서는 숨긴다. 아이콘 하나로 자리를 적게 차지하는 검색만 남긴다.
+          // 모바일에서는 메뉴 버튼 안에 있으므로 숨긴다. 아이콘 하나로 자리를 적게 차지하는 검색만 남긴다.
           const visibility = item.icon ? undefined : "hidden md:block";
 
-          return item.links ? (
-            <NavigationDropdown
-              key={item.label}
-              label={item.label}
-              ariaLabel={item.ariaLabel}
-              links={item.links}
-              className={visibility}
-            />
-          ) : (
+          return (
             <NavigationLinkItem
               key={item.label}
               item={item}
@@ -48,11 +43,6 @@ export const HeaderNavigation = memo(function HeaderNavigation() {
     </TooltipProvider>
   );
 });
-
-/** trailingSlash 설정 탓에 usePathname()은 끝에 /를 달고 온다. */
-function isSamePath(pathname: string, href: string): boolean {
-  return trimEnd(pathname, "/") === href;
-}
 
 function ActiveUnderline() {
   return (
@@ -67,111 +57,45 @@ function NavigationLinkItem({
   item,
   className,
 }: {
-  item: Extract<NavigationItem, { href: string }>;
+  item: NavigationItem;
   className?: string;
 }) {
   const pathName = usePathname();
   const isActive = isSamePath(pathName, item.href);
   const Icon = item.icon;
+  const descriptionId = useId();
 
   return (
     <Tooltip>
-      <TooltipTrigger asChild>
-        <Link
-          href={item.href}
-          target={item.target}
-          className={cn(
-            "relative rounded-md px-2 py-1 text-muted-foreground transition-colors hover:text-foreground",
-            isActive && "text-foreground",
-            className,
-          )}
-          aria-label={item.ariaLabel}
-          aria-current={isActive ? "page" : undefined}
-          rel={item.rel}
-        >
-          {Icon ? (
-            <Icon height={20} width={20} className="h-5 w-5" />
-          ) : (
-            item.label
-          )}
-          {isActive && <ActiveUnderline />}
-        </Link>
+      <TooltipTrigger
+        render={
+          <Link
+            href={item.href}
+            className={cn(
+              "relative rounded-md px-2 py-1 text-muted-foreground transition-colors hover:text-foreground",
+              isActive && "text-foreground",
+              // 그림은 그대로 두고 누르는 자리만 손가락 크기(44px)로 넓힌다.
+              Icon && "-m-1.5 flex size-11 items-center justify-center p-0",
+              className,
+            )}
+            aria-label={item.ariaLabel}
+            aria-current={isActive ? "page" : undefined}
+            aria-describedby={descriptionId}
+          />
+        }
+      >
+        <LinkPending />
+        {Icon ? <Icon className="size-5" aria-hidden="true" /> : item.label}
+        {isActive && <ActiveUnderline />}
+        {/* Base UI의 툴팁은 눈으로 보는 용도라 화면 낭독기에는 설명이 가지 않는다. */}
+        <span id={descriptionId} hidden>
+          {item.description}
+        </span>
       </TooltipTrigger>
       <TooltipContent side="bottom" className="max-w-52 text-center">
         <span className="font-semibold">{item.label}</span>
         <span className="block font-normal opacity-80">{item.description}</span>
       </TooltipContent>
     </Tooltip>
-  );
-}
-
-function NavigationDropdown({
-  label,
-  ariaLabel,
-  links,
-  className,
-}: {
-  label: string;
-  ariaLabel: string;
-  links: NavigationLink[];
-  className?: string;
-}) {
-  const pathName = usePathname();
-  const isActive = links.some((link) => isSamePath(pathName, link.href));
-
-  return (
-    <div className={cn("group relative", className)}>
-      {/*
-        focus-within은 클릭에도 걸려 마우스를 치워도 메뉴가 열린 채 남으므로 focus-visible로 연다.
-        터치 기기에서는 이 메뉴가 숨고 사이드바 트리가 같은 역할을 한다.
-      */}
-      <button
-        type="button"
-        aria-label={ariaLabel}
-        aria-current={isActive ? "page" : undefined}
-        aria-haspopup="menu"
-        className={cn(
-          "relative rounded-md px-2 py-1 text-muted-foreground transition-colors group-hover:text-foreground group-has-focus-visible:text-foreground",
-          isActive && "text-foreground",
-        )}
-      >
-        {label}
-        {isActive && <ActiveUnderline />}
-      </button>
-      {/* 트리거와 메뉴 사이가 끊기면 호버가 풀리므로 여백 없이 붙인다. */}
-      <div
-        className={cn(
-          "invisible absolute top-full left-1/2 z-40 w-52 -translate-x-1/2 pt-1 opacity-0 transition-[opacity,visibility] duration-150",
-          "group-hover:visible group-hover:opacity-100 group-has-focus-visible:visible group-has-focus-visible:opacity-100",
-        )}
-      >
-        <ul className="overflow-hidden rounded-lg border border-border bg-popover p-1 shadow-lg">
-          {links.map((link) => {
-            const isCurrent = isSamePath(pathName, link.href);
-            return (
-              <li key={link.key}>
-                <Link
-                  href={link.href}
-                  className={cn(
-                    "block rounded-md px-3 py-2 transition-colors hover:bg-accent",
-                    isCurrent
-                      ? "bg-accent/60 text-foreground"
-                      : "text-muted-foreground hover:text-foreground",
-                  )}
-                  aria-current={isCurrent ? "page" : undefined}
-                >
-                  <span className="block font-medium text-sm">
-                    {link.label}
-                  </span>
-                  <span className="mt-0.5 block font-normal text-muted-foreground/70 text-xs leading-snug">
-                    {link.description}
-                  </span>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
-    </div>
   );
 }

@@ -96,7 +96,12 @@ export default function RootLayout({
         >
           <UsedTagsProvider value={usedTags()}>
             <SidebarShell>
-              <AppSidebar frontMatterList={getFrontMatterList()} />
+              <AppSidebar
+                posts={getFrontMatterList().map(({ id, categories }) => ({
+                  id,
+                  categories,
+                }))}
+              />
               <SiteLayout>{children}</SiteLayout>
             </SidebarShell>
           </UsedTagsProvider>

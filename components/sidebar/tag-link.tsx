@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { resolveTagLabel } from "@/constants/categories";
-import { PATH } from "@/constants/path";
+import { isSamePath, PATH } from "@/constants/path";
 import { cn } from "@/lib/utils";
 import { SidebarLink } from "./sidebar-link";
 
@@ -15,21 +15,21 @@ export function TagLink({
   asGroupLabel?: boolean;
 }) {
   const pathname = usePathname();
-  const href = `${PATH.CATEGORIES}/${tag}`;
-  const isCurrent = pathname.startsWith(href);
+  const href = PATH.CATEGORY_DETAIL(tag);
+  const isCurrent = isSamePath(pathname, href);
 
   return (
     <SidebarLink
       href={href}
       aria-current={isCurrent ? "page" : undefined}
       className={cn(
-        "block w-full rounded-md py-1 pr-3 text-left text-[11px] leading-snug transition-colors",
+        "block w-full rounded-md py-1 pr-3 text-left text-xs leading-snug transition-colors",
         asGroupLabel ? "pl-7.5 font-medium" : "pl-3",
         isCurrent
           ? "bg-sidebar-accent font-medium text-sidebar-foreground"
           : asGroupLabel
-            ? "text-sidebar-foreground/60 hover:bg-sidebar-accent hover:text-sidebar-foreground"
-            : "text-sidebar-foreground/45 hover:bg-sidebar-accent hover:text-sidebar-foreground",
+            ? "text-sidebar-foreground/80 hover:bg-sidebar-accent hover:text-sidebar-foreground"
+            : "text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-sidebar-foreground",
       )}
     >
       {resolveTagLabel(tag)}
