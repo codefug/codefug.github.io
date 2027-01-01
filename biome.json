@@ -135,6 +135,7 @@
         "noImgElement": "error"
       },
       "nursery": {
+        "useReactCompiler": "error",
         "useTailwindSortedClasses": "off"
       }
     }
