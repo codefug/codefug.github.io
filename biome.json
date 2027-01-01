@@ -11,6 +11,22 @@
   },
   "overrides": [
     {
+      "includes": [
+        "components/mdx/*overlay-modal.tsx",
+        "components/sidebar/*mobile-menu.tsx",
+        "components/seasonal/play-effect.ts",
+        "components/ui/*bottom-sheet.tsx",
+        "components/ui/toast.tsx"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": "off"
+          }
+        }
+      }
+    },
+    {
       "includes": ["hooks/use-table-of-contents.ts"],
       "linter": {
         "rules": {
@@ -76,6 +92,27 @@
               "IntersectionObserver": "@mantine/hooks의 useIntersection을 쓴다.",
               "ResizeObserver": "@mantine/hooks의 useResizeObserver를 쓴다."
             }
+          }
+        },
+        "noRestrictedImports": {
+          "level": "error",
+          "options": {
+            "paths": {
+              "@base-ui/react/drawer": "components/ui/lazy-bottom-sheet.tsx를 쓴다.",
+              "@base-ui/react/dialog": "크게 보는 창은 components/mdx/lazy-overlay-modal.tsx, 긴 목록은 components/ui/lazy-bottom-sheet.tsx를 쓴다.",
+              "canvas-confetti": "components/seasonal/play-effect.ts의 playEffect를 쓴다. 처음 터질 때만 받는다.",
+              "sonner": "components/ui/toast.tsx의 showToast를 쓴다. 화면을 다 그린 뒤에 받는다."
+            },
+            "patterns": [
+              {
+                "group": [
+                  "**/bottom-sheet",
+                  "**/overlay-modal",
+                  "**/mobile-menu"
+                ],
+                "message": "라이브러리가 커서 같은 폴더의 lazy- 파일로 처음 열 때 받는다."
+              }
+            ]
           }
         }
       },
