@@ -1,10 +1,6 @@
 {
   "$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
-  "vcs": {
-    "enabled": true,
-    "clientKind": "git",
-    "useIgnoreFile": true
-  },
+  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
   "files": {
     "ignoreUnknown": false,
     "includes": ["**", "!public", "!assets", "!out", "!.next", "!coverage"]
@@ -31,6 +27,16 @@
     {
       "path": "./lint/page-transition-outermost.grit",
       "includes": ["**/app/**/page.tsx", "**/app/*/**/layout.tsx"]
+    },
+    {
+      "path": "./lint/no-dark-variant.grit",
+      "includes": [
+        "**/app/**/*.tsx",
+        "**/components/**/*.tsx",
+        "!**/components/layout/theme-toggle.tsx",
+        "!**/components/resume/**",
+        "!**/components/sidebar/sidebar-link.tsx"
+      ]
     }
   ],
   "overrides": [
@@ -43,21 +49,13 @@
         "components/ui/toast.tsx"
       ],
       "linter": {
-        "rules": {
-          "style": {
-            "noRestrictedImports": "off"
-          }
-        }
+        "rules": { "style": { "noRestrictedImports": "off" } }
       }
     },
     {
       "includes": ["hooks/use-table-of-contents.ts"],
       "linter": {
-        "rules": {
-          "style": {
-            "noRestrictedGlobals": "off"
-          }
-        }
+        "rules": { "style": { "noRestrictedGlobals": "off" } }
       }
     },
     {
@@ -204,10 +202,6 @@
   },
   "assist": {
     "enabled": true,
-    "actions": {
-      "source": {
-        "organizeImports": "on"
-      }
-    }
+    "actions": { "source": { "organizeImports": "on" } }
   }
 }

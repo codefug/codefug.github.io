@@ -1,0 +1,10 @@
+language js
+
+or {
+  JsxString(),
+  JsStringLiteralExpression(),
+  JsTemplateChunkElement()
+} as $text where {
+  $text <: r"(?s).*\bdark:.*",
+  register_diagnostic(span=$text, message="dark:를 따로 지정하지 말고 bg-card, text-muted-foreground 같은 시맨틱 토큰을 쓴다.", severity="error")
+}
