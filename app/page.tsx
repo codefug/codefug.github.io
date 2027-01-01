@@ -1,4 +1,3 @@
-import { BirthdayBanner } from "@/components/event/birthday-banner";
 import { FeaturedPosts } from "@/components/home/featured-posts";
 import { HeroSection } from "@/components/home/hero-section";
 import { RecentPosts } from "@/components/post-gallery/recent-posts";
@@ -6,7 +5,6 @@ import { StructuredData } from "@/components/seo/structured-data";
 import { createBlogItemListStructuredData } from "@/components/seo/utils";
 import SeriesSection from "@/components/series/series-section";
 import { getSection, matchesFacet } from "@/constants/categories";
-import { shouldShowBirthdayBanner } from "@/lib/birthday";
 import { buildSeriesSummaries } from "@/lib/post-grouping";
 import { getFrontMatterList } from "@/lib/posts";
 import type { FrontMatter } from "@/types/post";
@@ -26,7 +24,6 @@ export default function Home() {
   return (
     <div>
       <StructuredData jsonLd={createBlogItemListStructuredData(posts)} />
-      {shouldShowBirthdayBanner() && <BirthdayBanner />}
       <div className="mx-auto w-full max-w-350 px-4">
         <HeroSection />
         <FeaturedPosts posts={featuredPosts} />
