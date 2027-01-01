@@ -1,17 +1,21 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import grayMatter from "@11ty/gray-matter";
 import { compact, intersection, orderBy } from "es-toolkit";
-import grayMatter from "gray-matter";
 import { cache } from "react";
 import readingTime from "reading-time";
 import { z } from "zod";
-import { TAG_LIST } from "@/constants/categories";
-import { withSeriesOrder } from "@/lib/post-grouping";
+import { isSeriesSlug, TAG_LIST } from "@/constants/categories";
+import { IMAGE } from "@/constants/image";
+import { getPostsByTag, withSeriesOrder } from "@/lib/post-grouping";
 import type { FrontMatter } from "@/types/post";
 
 const postsDirectory = join(process.cwd(), "markdown");
 const publicDirectory = join(process.cwd(), "public");
 const LOCALE_DIR = "ko";
+
+/** 글 아래에 권하는 글의 수. 카드가 한 줄에 셋 들어간다. */
+const NEXT_READ_COUNT = 3;
 
 /** 초안을 쓰는 동안 dev 서버가 막히지 않도록, 아직 안 채웠을 수 있는 것은 빌드에서만 확인한다. */
 const IS_BUILD = process.env.NODE_ENV === "production";
@@ -46,7 +50,7 @@ function readMinutes(content: string): number {
 
 function readCover(folderName: string, explicit?: string): string | undefined {
   if (explicit) return explicit;
-  const path = `/images/${folderName}/cover.svg`;
+  const path = IMAGE.POST_COVER(folderName);
   return existsSync(join(publicDirectory, path)) ? path : undefined;
 }
 
@@ -65,17 +69,8 @@ function findPublishProblems(post: FrontMatter): string[] {
   // 목록 썸네일은 커버 그림만 쓰므로 없으면 빈 칸으로 나간다.
   if (!post.hidden && !post.cover) {
     problems.push(
-      `커버 그림이 없다. public/images/${post.id}/cover.svg를 그리거나 cover를 지정한다.`,
+      `커버 그림이 없다. public${IMAGE.POST_COVER(post.id)}를 그리거나 cover를 지정한다.`,
     );
-  }
-
-  // teaser는 OG 이미지라 깨져도 공유하기 전까지 모른다.
-  const teaser = post.header?.teaser;
-  if (
-    teaser &&
-    !existsSync(join(publicDirectory, decodeURIComponent(teaser)))
-  ) {
-    problems.push(`header.teaser 파일이 public에 없다. (${teaser})`);
   }
 
   return problems;
@@ -122,11 +117,12 @@ function readFrontMatter(folderName: string): FrontMatter | null {
 
 /**
  * 최신 글이 앞에 온다. 목록, 검색, RSS, 사이트맵처럼 글을 보여주는 모든 경로는 이 목록을 쓴다.
- * 편 번호는 숨긴 글까지 센 뒤에 숨긴 글을 빼서, 중간 편을 숨겨도 뒤 글의 번호가 밀리지 않는다.
+ * 편 번호는 공개한 글로만 센다. 숨긴 글은 페이지가 없으니 번호 자리를 남기면 빈 번호가 보인다.
+ * 그래서 중간 편을 숨기면 뒤 글의 번호가 당겨진다. 본문의 "N편" 표기도 함께 확인한다.
  */
 export const getFrontMatterList = cache((): FrontMatter[] => {
   const all = compact(readdirSync(postsDirectory).map(readFrontMatter));
-  return withSeriesOrder(all.reverse()).filter((post) => !post.hidden);
+  return withSeriesOrder(all.reverse().filter((post) => !post.hidden));
 });
 
 /** 숨긴 글은 페이지가 없으므로 찾지 않는다. */
@@ -134,31 +130,47 @@ export function getPostFrontMattersById(id: string): FrontMatter | undefined {
   return getFrontMatterList().find((post) => post.id === id);
 }
 
-/** 겹치는 카테고리가 많을수록 가깝다. */
+/** 본문에 처음 나오는 이미지의 주소. */
+export function getFirstImageSrc(id: string): string | undefined {
+  const path = join(postsDirectory, id, LOCALE_DIR, "content.mdx");
+  return readFileSync(path, "utf8").match(/!\[[^\]]*\]\(([^)\s]+)/)?.[1];
+}
+
+/** 같은 연재의 글을 읽는 순서대로 준다. 연재가 아니면 비어 있다. */
+export function getSeriesPosts(current: FrontMatter): FrontMatter[] {
+  const slug = current.categories.find(isSeriesSlug);
+  return slug ? getPostsByTag(getFrontMatterList(), slug) : [];
+}
+
+/** 겹치는 카테고리가 많을수록 가깝다. 같은 연재는 글 머리의 시리즈 목록에 있으므로 뺀다. */
 export function getRelatedPosts(current: FrontMatter): FrontMatter[] {
+  const seriesIds = getSeriesPosts(current).map((post) => post.id);
   const score = (post: FrontMatter) =>
     intersection(post.categories, current.categories).length;
   const related = getFrontMatterList().filter(
-    (post) => post.id !== current.id && score(post) > 0,
+    (post) =>
+      post.id !== current.id && !seriesIds.includes(post.id) && score(post) > 0,
   );
-  return orderBy(related, [score], ["desc"]).slice(0, 3);
+  return orderBy(related, [score], ["desc"]).slice(0, NEXT_READ_COUNT);
 }
 
-/** 관련 포스트는 같은 카테고리가 없으면 비지만, 최신 글은 항상 채워진다. 목록이 이미 최신순이다. */
+/** 관련 글은 같은 카테고리가 없으면 비지만, 최신 글은 항상 채워진다. 목록이 이미 최신순이다. */
 export function getRecentPosts(excludeIds: string[]): FrontMatter[] {
   return getFrontMatterList()
     .filter((post) => !excludeIds.includes(post.id))
-    .slice(0, 6);
+    .slice(0, NEXT_READ_COUNT);
 }
 
-/** 목록이 최신순이라 배열 뒤쪽이 과거(previous)다. */
-export function getAdjacentPosts(currentId: string) {
-  const posts = getFrontMatterList();
-  const index = posts.findIndex((post) => post.id === currentId);
-
-  if (index === -1) return { previous: null, next: null };
+/** 연재 글은 앞뒤 편으로, 나머지는 날짜순 앞뒤 글로 잇는다. 연재를 읽다가 다른 주제로 새지 않게 한다. */
+export function getAdjacentPosts(current: FrontMatter) {
+  const seriesPosts = getSeriesPosts(current);
+  const isSeries = seriesPosts.length > 1;
+  // 목록은 최신순이고 연재는 읽는 순서라, 뒤쪽이 과거가 되게 맞춘다.
+  const posts = isSeries ? seriesPosts.toReversed() : getFrontMatterList();
+  const index = posts.findIndex((post) => post.id === current.id);
 
   return {
+    isSeries,
     next: posts[index - 1] ?? null,
     previous: posts[index + 1] ?? null,
   };

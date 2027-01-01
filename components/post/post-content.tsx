@@ -1,4 +1,7 @@
 import type { MDXModule } from "mdx/types";
+import type { ComponentProps } from "react";
+import MdxImage from "@/components/mdx/mdx-image";
+import { getFirstImageSrc } from "@/lib/posts";
 
 type Props = {
   postId: string;
@@ -14,5 +17,13 @@ export async function PostContent({ postId }: Props) {
   }
 
   const Content = mdxModule.default;
-  return <Content />;
+  // 첫 이미지는 화면에 처음부터 보일 수 있어 미루지 않는다. 미루면 가장 큰 그림이 늦게 뜬다.
+  const firstImageSrc = getFirstImageSrc(postId);
+  const img = (props: ComponentProps<"img">) => (
+    <MdxImage
+      {...props}
+      loading={props.src === firstImageSrc ? "eager" : "lazy"}
+    />
+  );
+  return <Content components={{ img }} />;
 }

@@ -42,7 +42,7 @@ export function buildSeriesSummaries(postList: FrontMatter[]): SeriesSummary[] {
   return orderBy(summaries, ["endDate"], ["desc"]);
 }
 
-/** 숨긴 글을 포함한 목록을 넘겨야 중간 편을 숨겨도 뒤 글의 번호가 밀리지 않는다. */
+/** 넘긴 목록 안에서 시리즈별로 1부터 번호를 매긴다. 공개한 글만 넘긴다(lib/posts.ts). */
 export function withSeriesOrder(postList: FrontMatter[]): FrontMatter[] {
   const bySlug = groupBySeries(postList);
 
