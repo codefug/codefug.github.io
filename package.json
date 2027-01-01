@@ -76,6 +76,6 @@
     "tailwindcss": "^4.3.5",
     "tw-animate-css": "^1.5.0",
     "typescript": "^7.1.2",
-    "vcard-creator": "^1.1.0"
+    "vcard-creator": "^1.1.1"
   }
 }

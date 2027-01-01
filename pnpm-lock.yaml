@@ -172,8 +172,8 @@ importers:
         specifier: ^7.1.2
         version: 7.1.2
       vcard-creator:
-        specifier: ^1.1.0
-        version: 1.1.0
+        specifier: ^1.1.1
+        version: 1.1.1
 
 packages:
 
@@ -1954,8 +1954,8 @@ packages:
   util-deprecate@1.0.2:
     resolution: {integrity: sha512-EPD5q1uXyFxJpCrLnCc1nHnq3gOa6DZBocAIiI2TaSCA7VCJ1UJDMagCzIkXNsUYfD1daK//LTEQ8xiIbrHtcw==}
 
-  vcard-creator@1.1.0:
-    resolution: {integrity: sha512-w1oA2bZWBKhWRb2buCXSACiQTuX75Ilc5UBx2p1Cz8hr/NiFh0zTY6gYKjw7g5Z37pAhuwCwe5a8kDJSJfSCBw==}
+  vcard-creator@1.1.1:
+    resolution: {integrity: sha512-WBFSzqd0Nk8nLlmeAmQU2qNBk6hxTxiATGcapA2JNTatVWb9Vwl2aZdlN7B/sRX3mj6xkMXVXiSTOc2jSF/Q/A==}
     engines: {node: '>=18'}
 
   vfile-message@4.0.4:
@@ -3873,7 +3873,7 @@ snapshots:
 
   util-deprecate@1.0.2: {}
 
-  vcard-creator@1.1.0: {}
+  vcard-creator@1.1.1: {}
 
   vfile-message@4.0.4:
     dependencies:
