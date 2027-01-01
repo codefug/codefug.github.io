@@ -1,7 +1,9 @@
 import { ArrowRight } from "lucide-react";
+import type { Route } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { IMAGE_SIZE } from "@/constants/image";
 
 /** 404나 오류처럼 본문 대신 상태를 알리는 화면. 홈 히어로와 같은 글자 위계를 쓴다. */
 export function StatusMessage({
@@ -21,13 +23,13 @@ export function StatusMessage({
 }) {
   return (
     // 글 상세 레이아웃의 prose 스타일이 제목과 링크에 번지지 않게 끊는다.
-    <section className="not-prose mx-auto grid w-full max-w-350 items-center gap-8 px-4 pt-10 pb-24 md:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] md:gap-12 md:pt-20">
+    <section className="not-prose mx-auto grid w-full max-w-5xl items-center gap-8 px-4 pt-10 pb-24 md:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] md:gap-12 md:pt-20">
       <div>
         <p className="font-mono text-muted-foreground text-sm">{code}</p>
         <h1 className="mt-2 font-bold text-3xl tracking-tight md:text-4xl">
           {title}
         </h1>
-        <div className="mt-4 max-w-xl break-keep text-foreground/80 leading-relaxed md:text-lg">
+        <div className="mt-4 max-w-xl text-foreground/80 leading-relaxed md:text-lg">
           {description}
         </div>
         <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
@@ -39,9 +41,8 @@ export function StatusMessage({
         src={illustration}
         alt=""
         aria-hidden
-        width={400}
-        height={260}
-        priority
+        {...IMAGE_SIZE.SCENE}
+        preload
         className="order-first h-auto w-full max-w-xs md:order-0 md:max-w-none"
       />
     </section>
@@ -52,7 +53,7 @@ export function StatusLink({
   href,
   children,
 }: {
-  href: string;
+  href: Route;
   children: ReactNode;
 }) {
   return (

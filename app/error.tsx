@@ -2,6 +2,7 @@
 
 import { RotateCw } from "lucide-react";
 import { StatusLink, StatusMessage } from "@/components/layout/status-message";
+import { IMAGE } from "@/constants/image";
 import { PATH } from "@/constants/path";
 
 /** 루트 레이아웃 안에서 렌더링되므로 html과 body를 다시 그리지 않는다. 레이아웃 자체의 오류는 global-error가 맡는다. */
@@ -14,7 +15,7 @@ export default function ErrorPage({
 }) {
   return (
     <StatusMessage
-      illustration="/images/status/error.svg"
+      illustration={IMAGE.STATUS("error")}
       code="Error"
       title="페이지를 보여 드리지 못했습니다"
       description={
