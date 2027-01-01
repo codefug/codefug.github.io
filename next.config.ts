@@ -5,20 +5,12 @@ import { SITE_URL } from "./constants/site";
 const nextConfig: NextConfig = {
   pageExtensions: ["js", "jsx", "md", "mdx", "ts", "tsx"],
   trailingSlash: true,
+  // Link와 router.push에 app/ 폴더에 없는 주소를 넣으면 타입 오류가 난다.
+  typedRoutes: true,
   images: {
     // 정적 익스포트라 최적화 서버가 없다. unoptimized면 커스텀 loader도 호출되지 않는다.
     unoptimized: true,
     remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "readme-typing-svg.demolab.com",
-        pathname: "/**",
-      },
-      {
-        protocol: "https",
-        hostname: "github-profile-trophy.vercel.app",
-        pathname: "/**",
-      },
       {
         protocol: "https",
         hostname: "img.shields.io",

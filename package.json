@@ -10,7 +10,7 @@
     "npm": "pnpm을 쓴다"
   },
   "scripts": {
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "dev": "node scripts/subset-font.mjs && next dev",
     "build": "node scripts/subset-font.mjs && node scripts/og-images.mjs && next build",
     "start": "pnpm dlx serve@latest out",
