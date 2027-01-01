@@ -8,7 +8,6 @@ export const TAG_LIST = {
   EXTENSION_GUIDE: "extension-guide",
   EVENT_SDK: "event-sdk",
   ALLRA_PERF: "allra-perf",
-  AUTH_SSR: "auth-ssr",
   REACT: "react",
   WEB: "web",
   NEXTJS: "nextjs",
@@ -45,11 +44,6 @@ const SERIES_INFO: Partial<Record<Tag, SeriesInfo>> = {
     name: "올라 선정산 서비스 첫 화면 성능 개선",
     description:
       "검색이나 광고로 처음 온 사용자는 느린 휴대폰 회선에서 첫 화면이 다 뜰 때까지 한참 기다려야 했습니다. 서버가 본문을 먼저 채우고 브라우저는 꼭 필요한 것부터 받게 해, 제휴 랜딩 페이지는 다섯 배 넘게, 홈은 두 배 가까이 빨라졌습니다.",
-  },
-  [TAG_LIST.AUTH_SSR]: {
-    name: "인증 분기 SSR 기록",
-    description:
-      "핵심 페이지들이 크롤러에게 GNB와 푸터만 보여주고 있었습니다. 인증 분기와 뷰포트 분기를 서버에서 확정하고, 그 과정에서 깨진 CI와 hydration 불일치까지 정리한 기록입니다.",
   },
   [TAG_LIST.REINDEER_LETTER]: {
     name: "순록의 편지",
@@ -136,7 +130,6 @@ const CATEGORY_SECTIONS: CategorySection[] = [
           TAG_LIST.EXTENSION_GUIDE,
           TAG_LIST.EVENT_SDK,
           TAG_LIST.ALLRA_PERF,
-          TAG_LIST.AUTH_SSR,
         ],
       },
     ],
