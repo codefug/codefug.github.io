@@ -1,0 +1,11 @@
+language js
+
+// React는 HTML 요소 안에 든 ViewTransition의 enter와 exit를 건너뛴다. 오류 없이 움직임만 사라져 눈치채기 어렵다.
+`<$tag $attributes>$inside</$tag>` as $element where {
+  $tag <: r"^[a-z].*$",
+  or {
+    $inside <: contains `<PageTransition>$_</PageTransition>`,
+    and { $filename <: r".*layout\.tsx$", $inside <: contains `{children}` }
+  },
+  register_diagnostic(span=$tag, message="HTML 요소로 PageTransition을 감싸면 페이지 전환이 사라진다. 이 요소를 PageTransition 안으로 옮긴다(components/layout/page-transition.tsx).", severity="error")
+}

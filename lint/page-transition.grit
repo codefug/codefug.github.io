@@ -1,0 +1,10 @@
+language js
+
+// 새 페이지가 움직임 없이 툭 바뀌지 않게 한다. PlayPage는 안에서 PageTransition을 쓴다.
+file($body) where {
+  $body <: not contains or {
+    `<PageTransition>$_</PageTransition>`,
+    `<PlayPage $_>$_</PlayPage>`
+  },
+  register_diagnostic(span=$body, message="page.tsx는 PageTransition으로 감싼다(components/layout/page-transition.tsx).", severity="error")
+}

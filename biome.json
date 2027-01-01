@@ -23,6 +23,14 @@
         "!**/constants/path.ts",
         "!**/constants/image.ts"
       ]
+    },
+    {
+      "path": "./lint/page-transition.grit",
+      "includes": ["**/app/**/page.tsx", "!**/app/resume/**"]
+    },
+    {
+      "path": "./lint/page-transition-outermost.grit",
+      "includes": ["**/app/**/page.tsx", "**/app/*/**/layout.tsx"]
     }
   ],
   "overrides": [
